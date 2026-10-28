@@ -755,6 +755,30 @@ textarea {
   margin-top: 8px;
 }
 
+.native-guide-section p,
+.native-guide-section ol {
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.native-guide-section .table-wrap {
+  margin: 16px 0;
+}
+
+.native-guide-section .k-table th,
+.native-guide-section .k-table td {
+  white-space: normal;
+  min-width: 120px;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.native-guide-section .k-table caption {
+  padding: 10px 0;
+  text-align: left;
+  color: var(--muted);
+}
+
 .guide-maintenance-note {
   margin-top: 16px;
 }

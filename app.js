@@ -722,6 +722,34 @@
     }).join("");
   }
 
+  function renderGuideBlock(block) {
+    if (block.type === "heading") return "<h4>" + escapeHtml(block.text) + "</h4>";
+    if (block.type === "paragraph") return "<p>" + escapeHtml(block.text) + "</p>";
+    if (block.type === "link") {
+      return '<p><a class="button small" href="' + escapeHtml(block.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(block.label) + "</a></p>";
+    }
+    if (block.type === "list") {
+      var listTag = block.ordered ? "ol" : "ul";
+      return "<" + listTag + ">" + (block.items || []).map(function (text) {
+        return "<li>" + escapeHtml(text) + "</li>";
+      }).join("") + "</" + listTag + ">";
+    }
+    if (block.type === "table") {
+      return [
+        '<div class="table-wrap"><table class="k-table">',
+        block.caption ? "<caption>" + escapeHtml(block.caption) + "</caption>" : "",
+        "<thead><tr>",
+        (block.headers || []).map(function (text) { return '<th scope="col">' + escapeHtml(text) + "</th>"; }).join(""),
+        "</tr></thead><tbody>",
+        (block.rows || []).map(function (row) {
+          return "<tr>" + row.map(function (text) { return "<td>" + escapeHtml(text) + "</td>"; }).join("") + "</tr>";
+        }).join(""),
+        "</tbody></table></div>",
+      ].join("");
+    }
+    return "";
+  }
+
   function renderBowArticle(guide) {
     return [
       '<article class="guide-article">',
@@ -730,6 +758,7 @@
       "<h2>" + escapeHtml(guide.title) + "</h2>",
       "<p>" + escapeHtml(guide.summary) + "</p>",
       '<div class="tags">' + renderGuideTags(guide.tags) + "</div>",
+      guide.fullGuideUrl ? '<p><a class="button small primary" href="' + escapeHtml(guide.fullGuideUrl) + '" target="_blank" rel="noopener noreferrer">另開完整攻略（搜尋／勾選清單／列印）</a></p>' : "",
       "</div>",
       '<section class="takeaway inline-takeaway">',
       "<h3>\u4e00\u53e5\u8a71\u91cd\u9ede</h3>",
@@ -739,15 +768,16 @@
         return [
           '<section class="guide-section native-guide-section">',
           "<h3>" + escapeHtml(section.heading) + "</h3>",
-          "<ul>",
-          (section.items || []).map(function (text) {
+          section.blocks ? section.blocks.map(renderGuideBlock).join("") : "<ul>" + (section.items || []).map(function (text) {
             return "<li>" + escapeHtml(text) + "</li>";
-          }).join(""),
-          "</ul>",
+          }).join("") + "</ul>",
           "</section>",
         ].join("");
       }).join(""),
       guide.sourceUrl ? '<div class="guide-source"><span>\u4f86\u6e90</span><a href="' + escapeHtml(guide.sourceUrl) + '" target="_blank" rel="noreferrer">' + escapeHtml(guide.sourceUrl) + "</a></div>" : "",
+      (guide.sources || []).map(function (source) {
+        return '<div class="guide-source"><span>來源</span><a href="' + escapeHtml(source.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(source.label) + "</a></div>";
+      }).join(""),
       "</article>",
     ].join("");
   }
@@ -792,7 +822,8 @@
     detail.innerHTML = '<div class="placeholder-box"><p>\u6b63\u5728\u8f09\u5165\u5f13\u653b\u7565...</p></div>';
     loadBowGuides()
       .then(function (payload) {
-        renderBowGuidePanel(detail, weapon, payload);
+        var selectedId = new URLSearchParams(window.location.search).get("guide");
+        renderBowGuidePanel(detail, weapon, payload, selectedId);
         detail.onclick = function (event) {
           var button = event.target.closest("[data-bow-guide]");
           if (!button) return;
@@ -814,7 +845,13 @@
     select.addEventListener("change", function () {
       renderWeaponDetail(weapons[Number(select.value)]);
     });
-    renderWeaponDetail(weapons[0]);
+    var requestedWeapon = new URLSearchParams(window.location.search).get("weapon");
+    var selectedIndex = weapons.findIndex(function (weapon) {
+      return requestedWeapon && weapon.guideKey === requestedWeapon;
+    });
+    if (selectedIndex < 0) selectedIndex = 0;
+    select.value = String(selectedIndex);
+    renderWeaponDetail(weapons[selectedIndex]);
   }
 
   function scoreCategoryItem(item, query) {
