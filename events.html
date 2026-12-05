@@ -1,0 +1,1174 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>活動任務與服裝收集清單｜Wilds Hub</title>
+<meta name="description" content="魔物獵人荒野活動任務與報酬查詢：獵人服裝、隨從裝備、武器、慶典套裝、票券需求與原始外觀連結。">
+<link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./events.css">
+<script src="./events.js" defer></script></head>
+<body class="events-page">
+<header class="app-header"><nav class="topbar" aria-label="主導覽"><a class="brand" href="./index.html"><span class="brand-mark">W</span><span><strong>Wilds Hub</strong><small>荒野綜合查詢</small></span></a><div class="nav-links"><a href="./index.html">首頁</a><a href="./weapons.html">武器攻略</a><a href="./database.html">資料查詢</a><a href="./events.html" aria-current="page">活動報酬</a></div></nav></header>
+<main class="events-main">
+<section class="events-hero"><div><p class="eyebrow">EVENT QUESTS · COLLECTION</p><h1>每一場狩獵，<br><span>都有值得收藏的獎勵。</span></h1><p class="intro">活動任務、慶典服裝與限定報酬放在同一張表。搜尋想要的裝備，查票券需求，再點名稱查看原始外觀與數值。</p><div class="hero-actions"><a class="button primary" href="#collection">查看收集清單</a><a class="button" href="https://forum.gamer.com.tw/Co.php?bsn=05786&sn=1029267" target="_blank" rel="noopener noreferrer">巴哈原始整理</a><a class="button" href="https://info.monsterhunter.com/wilds/event-quest/zh-hant/schedule" target="_blank" rel="noopener noreferrer">官方活動時程</a></div></div><aside class="collection-summary" aria-label="清單概況"><span class="summary-label">收錄概況</span><strong>84<small>個任務與活動</small></strong><div class="summary-grid"><span><b>144</b>筆報酬紀錄</span><span><b>88</b>個原表連結</span></div><p>從頭套、眼鏡到整套慶典服裝，<br>快速找到下一個收集目標。</p></aside></section>
+<section class="source-note" aria-label="資料來源與範圍"><p><strong>依原表整理，並非即時活動公告。</strong>來源：<a href="https://forum.gamer.com.tw/Co.php?bsn=05786&sn=1029267" target="_blank" rel="noopener noreferrer">SeSe（david199444）／MHWs 全活動任務簡易整理</a>。原文最後編輯：<time datetime="2026-06-02">2026/06/02</time>，目前標示暫停更新；本頁整理：<time datetime="2026-12-05">2026/12/05</time>。</p><details><summary>閱讀方式與收錄範圍</summary><ul><li>保留原表的任務、難度、報酬、素材需求與外觀連結。原表空白或灰字編輯項目會標示「原表資料未完整」，不自行猜填。</li><li>裝備前的「⦁」「◆」沿用原表，用來區分不同外觀；請點連結確認造型。相同名稱的不同造型分別列出。</li><li>表格中的票券數量是該列所需數量，不是必須完成的任務場數，也未列出全部一般製作素材。</li><li>挑戰任務的參加獎／A 級獎與發放方式沿用原表，屬歷史紀錄；目前是否開放與能否取得請核對官方公告。原表註明挑戰任務從大集會所鬥技大會櫃台承接、獎勵於活動結束後約 1～2 週發送。</li><li>慶典票的原表取得方式為活動期間登入、每日任務與活動套裝效果。原表未逐項列出季節登入贈送的動作、飾品、鷺鷹龍外觀及營地／名片客製內容。</li></ul></details></section>
+<section id="collection" class="collection"><div class="section-heading"><div><p class="eyebrow">FIND YOUR NEXT REWARD</p><h2>活動報酬清單</h2></div><p id="collectionProgress">勾選紀錄只儲存在這台裝置的瀏覽器</p></div>
+<div class="filter-panel"><label class="search-label" for="eventSearch">搜尋任務、裝備或票券<input id="eventSearch" type="search" placeholder="例如：眼鏡、鎧龍、慶典票、莫利巴" autocomplete="off"></label><div class="filter-options"><label for="eventDifficulty">難度<select id="eventDifficulty"><option value="all">全部難度</option><option value="★4">★4</option><option value="★5">★5</option><option value="★6">★6</option><option value="★7">★7</option><option value="★8">★8</option><option value="★9">★9</option><option value="★10">★10</option><option value="-">無星級／季節活動</option></select></label><label class="unfinished"><input id="unfinishedOnly" type="checkbox">只看未完成</label><button class="button" id="clearFilters" type="button">清除篩選</button></div><div class="filter-chips" role="group" aria-label="報酬分類"><button type="button" class="chip active" data-filter="all" aria-pressed="true">全部</button><button type="button" class="chip" data-filter="armor" aria-pressed="false">獵人服裝</button><button type="button" class="chip" data-filter="palico" aria-pressed="false">隨從裝備</button><button type="button" class="chip" data-filter="weapon" aria-pressed="false">武器</button><button type="button" class="chip" data-filter="alma" aria-pressed="false">阿爾瑪</button><button type="button" class="chip" data-filter="other" aria-pressed="false">飾品／動作</button><button type="button" class="chip" data-filter="season" aria-pressed="false">季節慶典</button><button type="button" class="chip" data-filter="materials" aria-pressed="false">素材／HR</button><button type="button" class="chip" data-filter="challenge" aria-pressed="false">挑戰任務</button><button type="button" class="chip" data-filter="competition" aria-pressed="false">比賽任務</button><button type="button" class="chip" data-filter="pending" aria-pressed="false">原表未完整</button></div></div>
+<noscript><p class="source-note">目前顯示完整清單；啟用 JavaScript 後可使用搜尋、分類與收集勾選。</p></noscript>
+<div class="result-bar"><p id="resultCount" role="status" aria-live="polite">共 144 筆報酬紀錄</p><span>金色連結可開啟原始外觀／數值圖</span></div>
+<div class="events-table-wrap"><table class="events-table"><caption class="sr-only">活動任務、限定裝備與取得條件</caption><thead><tr><th scope="col">收集</th><th scope="col">任務／活動</th><th scope="col">難度</th><th scope="col">報酬／備註</th><th scope="col">類型</th><th scope="col">裝備／獎勵</th><th scope="col">素材／取得條件</th></tr></thead><tbody><tr data-event-row data-tags="armor" data-key="bd99ae71a9a3bdef">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：豐收清淨，怪鳥高興／花猩猩α" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>豐收清淨，怪鳥高興</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★4</span></td>
+ <td data-label="報酬／備註"><div>花猩猩票</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202504/forum/5786/2d1acafe572d1f09234f927438a7eb4f.JPG" target="_blank" rel="noopener noreferrer">花猩猩α</a></div></td>
+ <td data-label="素材／取得條件"><div>花猩猩票*2</div></td></tr>
+<tr data-event-row data-tags="armor" data-key="5a7a4c546fe4de02">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：夜半沙中火，匆匆無影蹤／⦁調查隊耳飾α
+(僅左耳)" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>夜半沙中火，匆匆無影蹤</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★4</span></td>
+ <td data-label="報酬／備註"><div>調查隊耳飾票</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>⦁<a class="reward-link" href="https://truth.bahamut.com.tw/s01/202504/forum/5786/6ea6d5fb4e66651680e9e845dd61a888.JPG" target="_blank" rel="noopener noreferrer">調查隊耳飾α</a><br>(僅左耳)</div></td>
+ <td data-label="素材／取得條件"><div>調查隊耳飾票*3</div></td></tr>
+<tr data-event-row data-tags="armor" data-key="32075fed3b662a36">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：夜半沙中火，匆匆無影蹤／◆調查隊耳飾α
+(雙耳)" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>夜半沙中火，匆匆無影蹤</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★4</span></td>
+ <td data-label="報酬／備註"><div>調查隊耳飾票</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>◆<a class="reward-link" href="https://truth.bahamut.com.tw/s01/202504/forum/5786/8a6a738899ba8ccd5d97ac27db0bc22c.JPG" target="_blank" rel="noopener noreferrer">調查隊耳飾α</a><br>(雙耳)</div></td>
+ <td data-label="素材／取得條件"><div>調查隊耳飾票*3</div></td></tr>
+<tr data-event-row data-tags="armor" data-key="fbff893a5e384453">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：炎尾龍何時會唱歌？／泡沫歌鴞α" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>炎尾龍何時會唱歌？</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★4</span></td>
+ <td data-label="報酬／備註"><div>泡沫歌票</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202504/forum/5786/1a0b8bbd0b4e8b308bb6a57b414c9f2d.JPG" target="_blank" rel="noopener noreferrer">泡沫歌鴞α</a></div></td>
+ <td data-label="素材／取得條件"><div>泡沫歌票*3</div></td></tr>
+<tr data-event-row data-tags="armor" data-key="d679048349e77986">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：卡拉波斯的女兒／⦁盛放α系列" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>卡拉波斯的女兒</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★4</span></td>
+ <td data-label="報酬／備註"><div>盛放票</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>⦁<a class="reward-link" href="https://truth.bahamut.com.tw/s01/202504/forum/5786/1ccefcf604e64bce7e835d956240d446.JPG" target="_blank" rel="noopener noreferrer">盛放α系列</a></div></td>
+ <td data-label="素材／取得條件"><div>盛放票*5</div></td></tr>
+<tr data-event-row data-tags="armor" data-key="9249a15d7e2e5b54">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：卡拉波斯的女兒／◆盛放α系列" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>卡拉波斯的女兒</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★4</span></td>
+ <td data-label="報酬／備註"><div>盛放票</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>◆<a class="reward-link" href="https://truth.bahamut.com.tw/s01/202504/forum/5786/d34de1e47c15ba29809038d9791f96dc.JPG" target="_blank" rel="noopener noreferrer">盛放α系列</a></div></td>
+ <td data-label="素材／取得條件"><div>盛放票*5</div></td></tr>
+<tr data-event-row data-tags="palico" data-key="18e3a27e6b647259">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：卡拉波斯的女兒／燕尾蝶貓α系列" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>卡拉波斯的女兒</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★4</span></td>
+ <td data-label="報酬／備註"><div>盛放票</div></td>
+ <td data-label="類型"><div>隨從裝備</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202504/forum/5786/9b5a8c93a7cd430560cf4b059d83c47f.JPG" target="_blank" rel="noopener noreferrer">燕尾蝶貓α系列</a></div></td>
+ <td data-label="素材／取得條件"><div>盛放票*3</div></td></tr>
+<tr data-event-row data-tags="armor" data-key="482704e1996712a6">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：新龍上場三把火／⦁艾路頭套α" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>新龍上場三把火</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★4</span></td>
+ <td data-label="報酬／備註"><div>艾路票<br>自選高級餐券</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>⦁<a class="reward-link" href="https://truth.bahamut.com.tw/s01/202506/forum/5786/6165f21c861bfe0820ce4bcdec1852ea.JPG" target="_blank" rel="noopener noreferrer">艾路頭套α</a></div></td>
+ <td data-label="素材／取得條件"><div>艾路票*3</div></td></tr>
+<tr data-event-row data-tags="armor" data-key="7435667f25dc6e1e">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：新龍上場三把火／◆艾路頭套α" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>新龍上場三把火</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★4</span></td>
+ <td data-label="報酬／備註"><div>艾路票<br>自選高級餐券</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>◆<a class="reward-link" href="https://truth.bahamut.com.tw/s01/202506/forum/5786/ae1be63cdccc01b6b5887ca5dfe5c64d.JPG" target="_blank" rel="noopener noreferrer">艾路頭套α</a></div></td>
+ <td data-label="素材／取得條件"><div>艾路票*3</div></td></tr>
+<tr data-event-row data-tags="armor" data-key="02b621d70d80fbeb">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：以毒混毒兩倍毒／⦁潛水夫α系列" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>以毒混毒兩倍毒</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★4</span></td>
+ <td data-label="報酬／備註"><div>潛水夫票</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>⦁<a class="reward-link" href="https://truth.bahamut.com.tw/s01/202507/forum/5786/3d712a2f137f1f3283a69b22764e8abe.JPG" target="_blank" rel="noopener noreferrer">潛水夫α系列</a></div></td>
+ <td data-label="素材／取得條件"><div>潛水夫票*5</div></td></tr>
+<tr data-event-row data-tags="armor" data-key="d846def64f4ca916">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：以毒混毒兩倍毒／◆潛水夫α系列" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>以毒混毒兩倍毒</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★4</span></td>
+ <td data-label="報酬／備註"><div>潛水夫票</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>◆<a class="reward-link" href="https://truth.bahamut.com.tw/s01/202507/forum/5786/215354a731a7e844de6742ff8e3ebba2.JPG" target="_blank" rel="noopener noreferrer">潛水夫α系列</a></div></td>
+ <td data-label="素材／取得條件"><div>潛水夫票*5</div></td></tr>
+<tr data-event-row data-tags="palico" data-key="cc6405e0a12add9a">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：以毒混毒兩倍毒／阿羅哈貓α系列" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>以毒混毒兩倍毒</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★4</span></td>
+ <td data-label="報酬／備註"><div>潛水夫票</div></td>
+ <td data-label="類型"><div>隨從裝備</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202507/forum/5786/c74274bd5a5f616fdf5fa42c11e3847f.JPG" target="_blank" rel="noopener noreferrer">阿羅哈貓α系列</a></div></td>
+ <td data-label="素材／取得條件"><div>潛水夫票*3</div></td></tr>
+<tr data-event-row data-tags="armor" data-key="ae7da30bf345ce3f">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：風鋏龍的豐收節／⦁收穫α系列" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>風鋏龍的豐收節</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★4</span></td>
+ <td data-label="報酬／備註"><div>收穫票</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>⦁<a class="reward-link" href="https://truth.bahamut.com.tw/s01/202510/forum/5786/12a1be9d610dc301275ef5de18f2b753.JPG" target="_blank" rel="noopener noreferrer">收穫α系列</a></div></td>
+ <td data-label="素材／取得條件"><div>收穫票*5</div></td></tr>
+<tr data-event-row data-tags="armor" data-key="2bda5ae0d5b6f497">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：風鋏龍的豐收節／◆收穫α系列" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>風鋏龍的豐收節</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★4</span></td>
+ <td data-label="報酬／備註"><div>收穫票</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>◆<a class="reward-link" href="https://truth.bahamut.com.tw/s01/202510/forum/5786/7ec28c0e32484fb5ac28586aa640316d.JPG" target="_blank" rel="noopener noreferrer">收穫α系列</a></div></td>
+ <td data-label="素材／取得條件"><div>收穫票*5</div></td></tr>
+<tr data-event-row data-tags="palico" data-key="e5692ed5b072d7f4">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：風鋏龍的豐收節／幽靈貓α系列" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>風鋏龍的豐收節</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★4</span></td>
+ <td data-label="報酬／備註"><div>收穫票</div></td>
+ <td data-label="類型"><div>隨從裝備</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202510/forum/5786/d1b3960a72c7e064ac010cb78ebe9261.JPG" target="_blank" rel="noopener noreferrer">幽靈貓α系列</a></div></td>
+ <td data-label="素材／取得條件"><div>收穫票*3</div></td></tr>
+<tr data-event-row data-tags="pending" data-key="f95914c47cb1ade6">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：夢幻七彩／任務" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>夢幻七彩</strong><small class="row-group">活動任務</small><span class="pending-badge">原表資料未完整</span></td>
+ <td data-label="難度"><span class="stars">★4</span></td>
+ <td data-label="報酬／備註"><div><span class="not-recorded">原表未填</span></div></td>
+ <td data-label="類型"><div><span class="not-recorded">原表未填</span></div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><span class="not-recorded">原表未填</span></div></td>
+ <td data-label="素材／取得條件"><div><span class="not-recorded">原表未填</span></div></td></tr>
+<tr data-event-row data-tags="armor" data-key="fa80e2580cef5a23">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：解除封印的暴徒／封印的龍骸布α" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>解除封印的暴徒</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★5</span></td>
+ <td data-label="報酬／備註"><div>封印的龍骸布</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202505/forum/5786/8e364afe4b331779194fa4f5cebf3971.JPG" target="_blank" rel="noopener noreferrer">封印的龍骸布α</a></div></td>
+ <td data-label="素材／取得條件"><div>封印的龍骸布*3</div></td></tr>
+<tr data-event-row data-tags="palico" data-key="d50621bd6c424318">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：森林霸者——怪鳥／變身莫利巴α系列" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>森林霸者——怪鳥</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★5</span></td>
+ <td data-label="報酬／備註"><div>莫利巴的寶貝</div></td>
+ <td data-label="類型"><div>隨從裝備</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202506/forum/5786/157b8b27fc63d419af351cdaae7594b7.JPG" target="_blank" rel="noopener noreferrer">變身莫利巴α系列</a></div></td>
+ <td data-label="素材／取得條件"><div>莫利巴的寶貝*3</div></td></tr>
+<tr data-event-row data-tags="palico" data-key="5d10376d76af7fcc">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：森林霸者——怪鳥／擬真莫利巴α系列" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>森林霸者——怪鳥</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★5</span></td>
+ <td data-label="報酬／備註"><div>莫利巴的寶貝</div></td>
+ <td data-label="類型"><div>隨從裝備</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202506/forum/5786/71a603251fdf71f63159dbd0807aa488.JPG" target="_blank" rel="noopener noreferrer">擬真莫利巴α系列</a></div></td>
+ <td data-label="素材／取得條件"><div>莫利巴的寶貝*2</div></td></tr>
+<tr data-event-row data-tags="weapon" data-key="d155cce92d33b954">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：桃色氛圍使我心焦／玉米大砲" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>桃色氛圍使我心焦</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★5</span></td>
+ <td data-label="報酬／備註"><div>火蹈目錄</div></td>
+ <td data-label="類型"><div>武器-銃槍</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202507/forum/5786/988b0250c7b42ffc2673c1ef0a16f81d.JPG" target="_blank" rel="noopener noreferrer">玉米大砲</a></div></td>
+ <td data-label="素材／取得條件"><div>火蹈目錄*3</div></td></tr>
+<tr data-event-row data-tags="armor" data-key="715f03ee7570d2d5">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：桃色氛圍使我心焦／下半框眼鏡α" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>桃色氛圍使我心焦</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★5</span></td>
+ <td data-label="報酬／備註"><div>火蹈目錄</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202507/forum/5786/4c1507c391244e2372d84a10fd8d45ad.JPG" target="_blank" rel="noopener noreferrer">下半框眼鏡α</a></div></td>
+ <td data-label="素材／取得條件"><div>火蹈目錄*2</div></td></tr>
+<tr data-event-row data-tags="armor" data-key="84923a362d4b4cd0">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：桃色氛圍使我心焦／心形眼鏡α" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>桃色氛圍使我心焦</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★5</span></td>
+ <td data-label="報酬／備註"><div>火蹈目錄</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202507/forum/5786/2635869e19a111ca05d18285e696503e.JPG" target="_blank" rel="noopener noreferrer">心形眼鏡α</a></div></td>
+ <td data-label="素材／取得條件"><div>火蹈目錄*2</div></td></tr>
+<tr data-event-row data-tags="alma" data-key="29285531e96278d8">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：桃色氛圍使我心焦／下半框眼鏡" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>桃色氛圍使我心焦</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★5</span></td>
+ <td data-label="報酬／備註"><div>火蹈目錄</div></td>
+ <td data-label="類型"><div>阿爾瑪服裝</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202507/forum/5786/cd7b4a6aa5049567e756a1798e335a01.JPG" target="_blank" rel="noopener noreferrer">下半框眼鏡</a></div></td>
+ <td data-label="素材／取得條件"><div>完成任務獲得</div></td></tr>
+<tr data-event-row data-tags="alma" data-key="61040db631492f2b">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：桃色氛圍使我心焦／心形眼鏡" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>桃色氛圍使我心焦</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★5</span></td>
+ <td data-label="報酬／備註"><div>火蹈目錄</div></td>
+ <td data-label="類型"><div>阿爾瑪服裝</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202507/forum/5786/94d0c32cd37688bf39f915e3d0654750.JPG" target="_blank" rel="noopener noreferrer">心形眼鏡</a></div></td>
+ <td data-label="素材／取得條件"><div>完成任務獲得</div></td></tr>
+<tr data-event-row data-tags="other" data-key="cab216169c0d7405">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：咆哮響徹青空／Fender®
+Rathalos Telecaster®
+1~3" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>咆哮響徹青空</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★5</span></td>
+ <td data-label="報酬／備註"><div>-</div></td>
+ <td data-label="類型"><div>動作</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>Fender®<br>Rathalos Telecaster®<br>1~3</div></td>
+ <td data-label="素材／取得條件"><div>完成任務獲得</div></td></tr>
+<tr data-event-row data-tags="armor" data-key="53f45eadce47b26e">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：凶煞面相／⦁闢獸頭套α" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>凶煞面相</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★5</span></td>
+ <td data-label="報酬／備註"><div>闢獸畫像<br>固定大金闢獸</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>⦁<a class="reward-link" href="https://truth.bahamut.com.tw/s01/202509/forum/5786/1001b562ac10204e3c42143251f6732c.JPG" target="_blank" rel="noopener noreferrer">闢獸頭套α</a></div></td>
+ <td data-label="素材／取得條件"><div>闢獸畫像*3</div></td></tr>
+<tr data-event-row data-tags="armor" data-key="2249c905bd20e245">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：凶煞面相／◆闢獸頭套α" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>凶煞面相</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★5</span></td>
+ <td data-label="報酬／備註"><div>闢獸畫像<br>固定大金闢獸</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>◆<a class="reward-link" href="https://truth.bahamut.com.tw/s01/202509/forum/5786/685897d58ac1b9f84475765e88feb971.JPG" target="_blank" rel="noopener noreferrer">闢獸頭套α</a></div></td>
+ <td data-label="素材／取得條件"><div>闢獸畫像*3</div></td></tr>
+<tr data-event-row data-tags="palico" data-key="a6626f9b45daa3e6">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：桃毛獸也唱情歌／美聲歌貓α系列" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>桃毛獸也唱情歌</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★5</span></td>
+ <td data-label="報酬／備註"><div>天籟之鳥畫像</div></td>
+ <td data-label="類型"><div>隨從裝備</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202511/forum/5786/cc440e814d17b437f65f9c79cabd9b19.JPG" target="_blank" rel="noopener noreferrer">美聲歌貓α系列</a></div></td>
+ <td data-label="素材／取得條件"><div>天籟之鳥畫像*4</div></td></tr>
+<tr data-event-row data-tags="armor" data-key="8425d79ffc169130">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：閃光對我沒用／⦁封印的眼罩α" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>閃光對我沒用</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★6</span></td>
+ <td data-label="報酬／備註"><div>花舞目錄<br>固定大金暗器鱆</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>⦁<a class="reward-link" href="https://truth.bahamut.com.tw/s01/202504/forum/5786/4aa6c20b802569fb293e86b7fe5c88a3.JPG" target="_blank" rel="noopener noreferrer">封印的眼罩α</a></div></td>
+ <td data-label="素材／取得條件"><div>花舞目錄*2</div></td></tr>
+<tr data-event-row data-tags="armor" data-key="8fb97b13378d6a61">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：閃光對我沒用／◆封印的眼罩α" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>閃光對我沒用</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★6</span></td>
+ <td data-label="報酬／備註"><div>花舞目錄<br>固定大金暗器鱆</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>◆<a class="reward-link" href="https://truth.bahamut.com.tw/s01/202504/forum/5786/6770701ec5c3409938217719cb75be4d.JPG" target="_blank" rel="noopener noreferrer">封印的眼罩α</a></div></td>
+ <td data-label="素材／取得條件"><div>花舞目錄*2</div></td></tr>
+<tr data-event-row data-tags="armor" data-key="c242168ed267b9f0">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：閃光對我沒用／墨鏡α" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>閃光對我沒用</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★6</span></td>
+ <td data-label="報酬／備註"><div>花舞目錄<br>固定大金暗器鱆</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202504/forum/5786/915daedf6e3fc6d83486943024bd7da2.JPG" target="_blank" rel="noopener noreferrer">墨鏡α</a></div></td>
+ <td data-label="素材／取得條件"><div>花舞目錄*2</div></td></tr>
+<tr data-event-row data-tags="armor" data-key="097ba59c932eda26">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：閃光對我沒用／圓形眼鏡α" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>閃光對我沒用</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★6</span></td>
+ <td data-label="報酬／備註"><div>花舞目錄<br>固定大金暗器鱆</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202504/forum/5786/41fa8359c99886784375efd7890345b0.JPG" target="_blank" rel="noopener noreferrer">圓形眼鏡α</a></div></td>
+ <td data-label="素材／取得條件"><div>花舞目錄*2</div></td></tr>
+<tr data-event-row data-tags="alma" data-key="e91f768033363e12">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：閃光對我沒用／圓形眼鏡" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>閃光對我沒用</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★6</span></td>
+ <td data-label="報酬／備註"><div>花舞目錄<br>固定大金暗器鱆</div></td>
+ <td data-label="類型"><div>阿爾瑪服裝</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202504/forum/5786/c41b5ea96592902d9d760b427c7cb176.JPG" target="_blank" rel="noopener noreferrer">圓形眼鏡</a></div></td>
+ <td data-label="素材／取得條件"><div>完成任務獲得</div></td></tr>
+<tr data-event-row data-tags="alma" data-key="cdfe342216fc7d07">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：閃光對我沒用／墨鏡" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>閃光對我沒用</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★6</span></td>
+ <td data-label="報酬／備註"><div>花舞目錄<br>固定大金暗器鱆</div></td>
+ <td data-label="類型"><div>阿爾瑪服裝</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202504/forum/5786/6b774c4df43e818511787675bb2be3c1.JPG" target="_blank" rel="noopener noreferrer">墨鏡</a></div></td>
+ <td data-label="素材／取得條件"><div>完成任務獲得</div></td></tr>
+<tr data-event-row data-tags="armor" data-key="c987e4de8dcc81e8">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：燃燒吧！赤身裸體！／一羽項鍊α" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>燃燒吧！赤身裸體！</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★6</span></td>
+ <td data-label="報酬／備註"><div>項鍊票</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202507/forum/5786/1db317f9352632ff01dd1e06ed14bc8a.JPG" target="_blank" rel="noopener noreferrer">一羽項鍊α</a></div></td>
+ <td data-label="素材／取得條件"><div>項鍊票*3</div></td></tr>
+<tr data-event-row data-tags="palico" data-key="a29590609cc37088">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：燃燒吧！赤身裸體！／貓鈴項圈α" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>燃燒吧！赤身裸體！</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★6</span></td>
+ <td data-label="報酬／備註"><div>項鍊票</div></td>
+ <td data-label="類型"><div>隨從裝備</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202507/forum/5786/ba80d7171461d1e7bb006029d78bea14.JPG" target="_blank" rel="noopener noreferrer">貓鈴項圈α</a></div></td>
+ <td data-label="素材／取得條件"><div>項鍊票*1</div></td></tr>
+<tr data-event-row data-tags="armor" data-key="549904c9c12812b0">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：解放的兇爪／肉球手套α" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>解放的兇爪</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★6</span></td>
+ <td data-label="報酬／備註"><div>肉球票</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202509/forum/5786/2893062cedfc1d7bb814958187e77b5e.JPG" target="_blank" rel="noopener noreferrer">肉球手套α</a></div></td>
+ <td data-label="素材／取得條件"><div>肉球票*3</div></td></tr>
+<tr data-event-row data-tags="weapon" data-key="2c66a9377c2f8135">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：最愛礦石了！！／鋼鐵十字鎬【採掘狂】" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>最愛礦石了！！</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★8</span></td>
+ <td data-label="報酬／備註"><div>老舊十字鎬<br>固定小金鎧龍</div></td>
+ <td data-label="類型"><div>武器-太刀</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202508/forum/5786/54edd54c5afafeccac9e06e678ae0f1c.JPG" target="_blank" rel="noopener noreferrer">鋼鐵十字鎬【採掘狂】</a></div></td>
+ <td data-label="素材／取得條件"><div>老舊十字鎬*3</div></td></tr>
+<tr data-event-row data-tags="weapon" data-key="813b47dc7e0c16f6">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：最愛礦石了！！／十字鎬劍挖不停" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>最愛礦石了！！</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★8</span></td>
+ <td data-label="報酬／備註"><div>老舊十字鎬<br>固定小金鎧龍</div></td>
+ <td data-label="類型"><div>武器-單手劍</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202508/forum/5786/11a30c305c4b999ffa3ce2ce81f3a113.JPG" target="_blank" rel="noopener noreferrer">十字鎬劍挖不停</a></div></td>
+ <td data-label="素材／取得條件"><div>老舊十字鎬*3</div></td></tr>
+<tr data-event-row data-tags="armor" data-key="2bfe16ecbb559511">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：弱肉強食的狂暴威脅／骷髏面罩α" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>弱肉強食的狂暴威脅</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★8</span></td>
+ <td data-label="報酬／備註"><div>骷髏票</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202510/forum/5786/7c4bb38625260f1b6a7b67212aea8905.JPG" target="_blank" rel="noopener noreferrer">骷髏面罩α</a></div></td>
+ <td data-label="素材／取得條件"><div>骷髏票*3</div></td></tr>
+<tr data-event-row data-tags="armor" data-key="ca287c7b88f7c2f5">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：等閒光芒對我沒效／膠鯢α系列" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>等閒光芒對我沒效</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★8</span></td>
+ <td data-label="報酬／備註"><div>夢燈目錄</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202510/forum/5786/ceab3939b6dfc095f84a6eb3d84cb666.JPG" target="_blank" rel="noopener noreferrer">膠鯢α系列</a></div></td>
+ <td data-label="素材／取得條件"><div>夢燈目錄*2</div></td></tr>
+<tr data-event-row data-tags="armor" data-key="ff8500853b8decce">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：等閒光芒對我沒效／淚滴眼鏡α" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>等閒光芒對我沒效</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★8</span></td>
+ <td data-label="報酬／備註"><div>夢燈目錄</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202510/forum/5786/8c71430b5cb63a7fb771eeb93caf31ed.JPG" target="_blank" rel="noopener noreferrer">淚滴眼鏡α</a></div></td>
+ <td data-label="素材／取得條件"><div>夢燈目錄*2</div></td></tr>
+<tr data-event-row data-tags="armor" data-key="2e50876a67770e3f">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：等閒光芒對我沒效／小貓眼鏡α" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>等閒光芒對我沒效</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★8</span></td>
+ <td data-label="報酬／備註"><div>夢燈目錄</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202510/forum/5786/00eb5fc124090f2fa78422c80cf22c17.JPG" target="_blank" rel="noopener noreferrer">小貓眼鏡α</a></div></td>
+ <td data-label="素材／取得條件"><div>夢燈目錄*2</div></td></tr>
+<tr data-event-row data-tags="alma" data-key="a6cb8b1afe59c9e0">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：等閒光芒對我沒效／淚滴眼鏡" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>等閒光芒對我沒效</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★8</span></td>
+ <td data-label="報酬／備註"><div>夢燈目錄</div></td>
+ <td data-label="類型"><div>阿爾瑪服裝</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202510/forum/5786/b60e8d8c835ff301c2960f7c5038aa8c.JPG" target="_blank" rel="noopener noreferrer">淚滴眼鏡</a></div></td>
+ <td data-label="素材／取得條件"><div>完成任務獲得</div></td></tr>
+<tr data-event-row data-tags="alma" data-key="732c60c9d5379eba">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：等閒光芒對我沒效／小貓眼鏡" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>等閒光芒對我沒效</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★8</span></td>
+ <td data-label="報酬／備註"><div>夢燈目錄</div></td>
+ <td data-label="類型"><div>阿爾瑪服裝</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202510/forum/5786/5e1e3fcc425c978b58211224097881de.JPG" target="_blank" rel="noopener noreferrer">小貓眼鏡</a></div></td>
+ <td data-label="素材／取得條件"><div>完成任務獲得</div></td></tr>
+<tr data-event-row data-tags="weapon" data-key="9414093beb3623a5">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：在龍都中心烤焦肉塊／全熟雙劍" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>在龍都中心烤焦肉塊</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★8</span></td>
+ <td data-label="報酬／備註"><div>全熟肉食譜</div></td>
+ <td data-label="類型"><div>武器-雙劍</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202511/forum/5786/f8c46d16ea8d91a5da3591baf1e6c8a7.JPG" target="_blank" rel="noopener noreferrer">全熟雙劍</a></div></td>
+ <td data-label="素材／取得條件"><div>全熟肉食譜*3</div></td></tr>
+<tr data-event-row data-tags="other" data-key="45926b63b62da295">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：在龍都中心烤焦肉塊／全熟肉飾帶" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>在龍都中心烤焦肉塊</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★8</span></td>
+ <td data-label="報酬／備註"><div>全熟肉食譜</div></td>
+ <td data-label="類型"><div>飾品</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202511/forum/5786/c671bb59bd0443ff819c8f088cb14b05.JPG" target="_blank" rel="noopener noreferrer">全熟肉飾帶</a></div></td>
+ <td data-label="素材／取得條件"><div>完成任務獲得</div></td></tr>
+<tr data-event-row data-tags="armor" data-key="c14a7b6363a76696">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：霜烈白曚天／⦁獵戶星α系列" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>霜烈白曚天</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★8</span></td>
+ <td data-label="報酬／備註"><div>獵戶星票</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>⦁<a class="reward-link" href="https://truth.bahamut.com.tw/s01/202512/forum/5786/2d0e7a3e193086fe7f76e9d846ebb83b.JPG" target="_blank" rel="noopener noreferrer">獵戶星α系列</a></div></td>
+ <td data-label="素材／取得條件"><div>獵戶星票*5</div></td></tr>
+<tr data-event-row data-tags="armor" data-key="9b83d6437e5a1016">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：霜烈白曚天／◆獵戶星α系列" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>霜烈白曚天</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★8</span></td>
+ <td data-label="報酬／備註"><div>獵戶星票</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>◆<a class="reward-link" href="https://truth.bahamut.com.tw/s01/202512/forum/5786/f982b77887935f67d9561c8b2a0d8c33.JPG" target="_blank" rel="noopener noreferrer">獵戶星α系列</a></div></td>
+ <td data-label="素材／取得條件"><div>獵戶星票*5</div></td></tr>
+<tr data-event-row data-tags="palico" data-key="28310bc23f70841d">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：霜烈白曚天／雪貓α系列" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>霜烈白曚天</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★8</span></td>
+ <td data-label="報酬／備註"><div>獵戶星票</div></td>
+ <td data-label="類型"><div>隨從裝備</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202512/forum/5786/c5d5149d991c1fd4e27f511b6e0cdd7e.JPG" target="_blank" rel="noopener noreferrer">雪貓α系列</a></div></td>
+ <td data-label="素材／取得條件"><div>獵戶星票*3</div></td></tr>
+<tr data-event-row data-tags="armor" data-key="0bddd77654aaa3fb">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：王與我知曉光暗／⦁祝福腰飾α" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>王與我知曉光暗</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★8</span></td>
+ <td data-label="報酬／備註"><div>祝謠目錄<br>固定大金護火龍<br>固定小金火龍</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>⦁<a class="reward-link" href="https://truth.bahamut.com.tw/s01/202512/forum/5786/db9e6ef51f62006796d00abeb6e68a0e.JPG" target="_blank" rel="noopener noreferrer">祝福腰飾α</a></div></td>
+ <td data-label="素材／取得條件"><div>祝謠目錄*2</div></td></tr>
+<tr data-event-row data-tags="armor" data-key="e77bf8c1d2c74864">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：王與我知曉光暗／◆祝福腰飾α" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>王與我知曉光暗</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★8</span></td>
+ <td data-label="報酬／備註"><div>祝謠目錄<br>固定大金護火龍<br>固定小金火龍</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>◆<a class="reward-link" href="https://truth.bahamut.com.tw/s01/202512/forum/5786/e90946f7817a3893642a6144d2d37cae.JPG" target="_blank" rel="noopener noreferrer">祝福腰飾α</a></div></td>
+ <td data-label="素材／取得條件"><div>祝謠目錄*2</div></td></tr>
+<tr data-event-row data-tags="armor" data-key="c405926e50fe0121">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：王與我知曉光暗／分析眼鏡α" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>王與我知曉光暗</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★8</span></td>
+ <td data-label="報酬／備註"><div>祝謠目錄<br>固定大金護火龍<br>固定小金火龍</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202512/forum/5786/cf329b9cabf5a3f07cd0be02bbc96452.JPG" target="_blank" rel="noopener noreferrer">分析眼鏡α</a></div></td>
+ <td data-label="素材／取得條件"><div>祝謠目錄*2</div></td></tr>
+<tr data-event-row data-tags="armor" data-key="b1a8adda426bc1bf">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：王與我知曉光暗／鏡面護目鏡α" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>王與我知曉光暗</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★8</span></td>
+ <td data-label="報酬／備註"><div>祝謠目錄<br>固定大金護火龍<br>固定小金火龍</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202512/forum/5786/9d8ab57b48042467590b60027f7e034d.JPG" target="_blank" rel="noopener noreferrer">鏡面護目鏡α</a></div></td>
+ <td data-label="素材／取得條件"><div>祝謠目錄*2</div></td></tr>
+<tr data-event-row data-tags="alma" data-key="8452a5a285ee12c3">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：王與我知曉光暗／分析眼鏡" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>王與我知曉光暗</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★8</span></td>
+ <td data-label="報酬／備註"><div>祝謠目錄<br>固定大金護火龍<br>固定小金火龍</div></td>
+ <td data-label="類型"><div>阿爾瑪服裝</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202512/forum/5786/099436dda068276b295eed282032e1a2.JPG" target="_blank" rel="noopener noreferrer">分析眼鏡</a></div></td>
+ <td data-label="素材／取得條件"><div>完成任務獲得</div></td></tr>
+<tr data-event-row data-tags="alma" data-key="2267a5310f1e5b74">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：王與我知曉光暗／鏡面護目鏡" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>王與我知曉光暗</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★8</span></td>
+ <td data-label="報酬／備註"><div>祝謠目錄<br>固定大金護火龍<br>固定小金火龍</div></td>
+ <td data-label="類型"><div>阿爾瑪服裝</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202512/forum/5786/93c26a1243561385ba6ecc53826629d6.JPG" target="_blank" rel="noopener noreferrer">鏡面護目鏡</a></div></td>
+ <td data-label="素材／取得條件"><div>完成任務獲得</div></td></tr>
+<tr data-event-row data-tags="armor" data-key="e60690e783a2970f">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：識時務，知長短／⦁活力莫利巴α" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>識時務，知長短</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★8</span></td>
+ <td data-label="報酬／備註"><div>莫利巴的珍愛<br>固定大金沙海龍<br>固定小金泡狐龍</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>⦁<a class="reward-link" href="https://truth.bahamut.com.tw/s01/202601/forum/5786/d64caf62985b274734b9df371fa5384f.JPG" target="_blank" rel="noopener noreferrer">活力莫利巴α</a></div></td>
+ <td data-label="素材／取得條件"><div>莫利巴的珍愛*3</div></td></tr>
+<tr data-event-row data-tags="armor" data-key="26bfd14c06e69bf7">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：識時務，知長短／◆活力莫利巴α" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>識時務，知長短</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★8</span></td>
+ <td data-label="報酬／備註"><div>莫利巴的珍愛<br>固定大金沙海龍<br>固定小金泡狐龍</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>◆<a class="reward-link" href="https://truth.bahamut.com.tw/s01/202601/forum/5786/c6aa62e1061ec59ba2cf6d7b6c784ac6.JPG" target="_blank" rel="noopener noreferrer">活力莫利巴α</a></div></td>
+ <td data-label="素材／取得條件"><div>莫利巴的珍愛*3</div></td></tr>
+<tr data-event-row data-tags="weapon" data-key="ce3daab673857ae0">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：森林的麻痺野獸／喵喵棒" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>森林的麻痺野獸</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★8</span></td>
+ <td data-label="報酬／備註"><div>惡作劇貓的通緝令<br>固定大金刺花蜘蛛<br>固定小金闢獸</div></td>
+ <td data-label="類型"><div>武器-單手劍</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202601/forum/5786/d3ad8f0d6c9ebb478a8f8b032c63cb0b.JPG" target="_blank" rel="noopener noreferrer">喵喵棒</a></div></td>
+ <td data-label="素材／取得條件"><div>惡作劇貓的通緝令*3</div></td></tr>
+<tr data-event-row data-tags="palico" data-key="1ac7f74e3468d9ef">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：森林的麻痺野獸／盜賊裝束α系列" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>森林的麻痺野獸</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★8</span></td>
+ <td data-label="報酬／備註"><div>惡作劇貓的通緝令<br>固定大金刺花蜘蛛<br>固定小金闢獸</div></td>
+ <td data-label="類型"><div>隨從裝備</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202601/forum/5786/06db72b1302d5ea081806a78699f17e5.JPG" target="_blank" rel="noopener noreferrer">盜賊裝束α系列</a></div></td>
+ <td data-label="素材／取得條件"><div>惡作劇貓的通緝令*3</div></td></tr>
+<tr data-event-row data-tags="pending" data-key="77a4685fd4723a7d">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：七彩奪目的光輝！／任務" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>七彩奪目的光輝！</strong><small class="row-group">活動任務</small><span class="pending-badge">原表資料未完整</span></td>
+ <td data-label="難度"><span class="stars">★8</span></td>
+ <td data-label="報酬／備註"><div><span class="not-recorded">原表未填</span></div></td>
+ <td data-label="類型"><div><span class="not-recorded">原表未填</span></div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><span class="not-recorded">原表未填</span></div></td>
+ <td data-label="素材／取得條件"><div><span class="not-recorded">原表未填</span></div></td></tr>
+<tr data-event-row data-tags="pending" data-key="41d6840c343bbadc">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：閃電威猛氣蓋世！／任務" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>閃電威猛氣蓋世！</strong><small class="row-group">活動任務</small><span class="pending-badge">原表資料未完整</span></td>
+ <td data-label="難度"><span class="stars">★8</span></td>
+ <td data-label="報酬／備註"><div><span class="not-recorded">原表未填</span></div></td>
+ <td data-label="類型"><div><span class="not-recorded">原表未填</span></div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><span class="not-recorded">原表未填</span></div></td>
+ <td data-label="素材／取得條件"><div><span class="not-recorded">原表未填</span></div></td></tr>
+<tr data-event-row data-tags="pending" data-key="a221ab77052dd6d8">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：獵人們永遠的夢想／任務" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>獵人們永遠的夢想</strong><small class="row-group">活動任務</small><span class="pending-badge">原表資料未完整</span></td>
+ <td data-label="難度"><span class="stars">★8</span></td>
+ <td data-label="報酬／備註"><div><span class="not-recorded">原表未填</span></div></td>
+ <td data-label="類型"><div><span class="not-recorded">原表未填</span></div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><span class="not-recorded">原表未填</span></div></td>
+ <td data-label="素材／取得條件"><div><span class="not-recorded">原表未填</span></div></td></tr>
+<tr data-event-row data-tags="pending" data-key="c3b17bbec7ac19ff">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：沉默的閃光／任務" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>沉默的閃光</strong><small class="row-group">活動任務</small><span class="pending-badge">原表資料未完整</span></td>
+ <td data-label="難度"><span class="stars">★8</span></td>
+ <td data-label="報酬／備註"><div>歷戰王煌雷龍</div></td>
+ <td data-label="類型"><div><span class="not-recorded">原表未填</span></div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><span class="not-recorded">原表未填</span></div></td>
+ <td data-label="素材／取得條件"><div><span class="not-recorded">原表未填</span></div></td></tr>
+<tr data-event-row data-tags="pending" data-key="822c8ac268e7ccf5">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：漣漪滌古都，眠者愛不息／任務" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>漣漪滌古都，眠者愛不息</strong><small class="row-group">活動任務</small><span class="pending-badge">原表資料未完整</span></td>
+ <td data-label="難度"><span class="stars">★8</span></td>
+ <td data-label="報酬／備註"><div>歷戰王波衣龍</div></td>
+ <td data-label="類型"><div><span class="not-recorded">原表未填</span></div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><span class="not-recorded">原表未填</span></div></td>
+ <td data-label="素材／取得條件"><div><span class="not-recorded">原表未填</span></div></td></tr>
+<tr data-event-row data-tags="pending" data-key="4e7fe9b1a69282e3">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：零式遊星歐米茄驗證戰／任務" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>零式遊星歐米茄驗證戰</strong><small class="row-group">活動任務</small><span class="pending-badge">原表資料未完整</span></td>
+ <td data-label="難度"><span class="stars">★9</span></td>
+ <td data-label="報酬／備註"><div><span class="not-recorded">原表未填</span></div></td>
+ <td data-label="類型"><div><span class="not-recorded">原表未填</span></div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><span class="not-recorded">原表未填</span></div></td>
+ <td data-label="素材／取得條件"><div><span class="not-recorded">原表未填</span></div></td></tr>
+<tr data-event-row data-tags="pending" data-key="ae2bcdbef6422367">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：罪業長眠於戰火／任務" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>罪業長眠於戰火</strong><small class="row-group">活動任務</small><span class="pending-badge">原表資料未完整</span></td>
+ <td data-label="難度"><span class="stars">★9</span></td>
+ <td data-label="報酬／備註"><div><span class="not-recorded">原表未填</span></div></td>
+ <td data-label="類型"><div><span class="not-recorded">原表未填</span></div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><span class="not-recorded">原表未填</span></div></td>
+ <td data-label="素材／取得條件"><div><span class="not-recorded">原表未填</span></div></td></tr>
+<tr data-event-row data-tags="pending" data-key="03abbefbe9bf510e">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：猶大環的心臟／任務" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>猶大環的心臟</strong><small class="row-group">活動任務</small><span class="pending-badge">原表資料未完整</span></td>
+ <td data-label="難度"><span class="stars">★9</span></td>
+ <td data-label="報酬／備註"><div>歷戰王凍峰龍</div></td>
+ <td data-label="類型"><div><span class="not-recorded">原表未填</span></div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><span class="not-recorded">原表未填</span></div></td>
+ <td data-label="素材／取得條件"><div><span class="not-recorded">原表未填</span></div></td></tr>
+<tr data-event-row data-tags="pending" data-key="ee674c00477227a9">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：昏暗的漁火啊，遭受詛咒吧／任務" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>昏暗的漁火啊，遭受詛咒吧</strong><small class="row-group">活動任務</small><span class="pending-badge">原表資料未完整</span></td>
+ <td data-label="難度"><span class="stars">★9</span></td>
+ <td data-label="報酬／備註"><div>歷戰王獄焰鱆</div></td>
+ <td data-label="類型"><div><span class="not-recorded">原表未填</span></div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><span class="not-recorded">原表未填</span></div></td>
+ <td data-label="素材／取得條件"><div><span class="not-recorded">原表未填</span></div></td></tr>
+<tr data-event-row data-tags="pending" data-key="cff9e42df54d39d3">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：走出孤獨重獲自由／任務" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>走出孤獨重獲自由</strong><small class="row-group">活動任務</small><span class="pending-badge">原表資料未完整</span></td>
+ <td data-label="難度"><span class="stars">★10</span></td>
+ <td data-label="報酬／備註"><div>歷戰王鎖刃龍</div></td>
+ <td data-label="類型"><div><span class="not-recorded">原表未填</span></div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><span class="not-recorded">原表未填</span></div></td>
+ <td data-label="素材／取得條件"><div><span class="not-recorded">原表未填</span></div></td></tr>
+<tr data-event-row data-tags="armor pending" data-key="5e218fc756207972">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：沼噴龍沒在哭／沼噴龍頭套α" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>沼噴龍沒在哭</strong><small class="row-group">活動任務</small><span class="pending-badge">原表資料未完整</span></td>
+ <td data-label="難度"><span class="stars">★10</span></td>
+ <td data-label="報酬／備註"><div><span class="not-recorded">原表未填</span></div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>沼噴龍頭套α</div></td>
+ <td data-label="素材／取得條件"><div><span class="not-recorded">原表未填</span></div></td></tr>
+<tr data-event-row data-tags="other pending" data-key="957585c7d24ec1db">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：沼噴龍沒在哭／任務" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>沼噴龍沒在哭</strong><small class="row-group">活動任務</small><span class="pending-badge">原表資料未完整</span></td>
+ <td data-label="難度"><span class="stars">★10</span></td>
+ <td data-label="報酬／備註"><div><span class="not-recorded">原表未填</span></div></td>
+ <td data-label="類型"><div>飾品</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><span class="not-recorded">原表未填</span></div></td>
+ <td data-label="素材／取得條件"><div><span class="not-recorded">原表未填</span></div></td></tr>
+<tr data-event-row data-tags="materials" data-key="501b7f6cb85be8a5">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：在晚飯之時點火／-" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>在晚飯之時點火</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★4</span></td>
+ <td data-label="報酬／備註"><div>庫納法起司</div></td>
+ <td data-label="類型"><div>-</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>-</div></td>
+ <td data-label="素材／取得條件"><div>-</div></td></tr>
+<tr data-event-row data-tags="materials" data-key="6613f9ef50f5571c">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：桃毛獸王和垂涎之物／-" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>桃毛獸王和垂涎之物</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★4</span></td>
+ <td data-label="報酬／備註"><div>垂涎蘑菇</div></td>
+ <td data-label="類型"><div>-</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>-</div></td>
+ <td data-label="素材／取得條件"><div>-</div></td></tr>
+<tr data-event-row data-tags="materials" data-key="1f2000bfc9e962df">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：狂亂沼噴龍／-" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>狂亂沼噴龍</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★4</span></td>
+ <td data-label="報酬／備註"><div>油泥蝦</div></td>
+ <td data-label="類型"><div>-</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>-</div></td>
+ <td data-label="素材／取得條件"><div>-</div></td></tr>
+<tr data-event-row data-tags="materials" data-key="e715643815da860a">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：行於頂峰的影蜘蛛／-" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>行於頂峰的影蜘蛛</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★4</span></td>
+ <td data-label="報酬／備註"><div>柔柔蛋</div></td>
+ <td data-label="類型"><div>-</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>-</div></td>
+ <td data-label="素材／取得條件"><div>-</div></td></tr>
+<tr data-event-row data-tags="materials" data-key="3e38d3b3ff51f6ce">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：潛藏於鬆懈之處／-" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>潛藏於鬆懈之處</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★5</span></td>
+ <td data-label="報酬／備註"><div>希爾德大蒜</div></td>
+ <td data-label="類型"><div>-</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>-</div></td>
+ <td data-label="素材／取得條件"><div>-</div></td></tr>
+<tr data-event-row data-tags="materials" data-key="a1753d3202fb75ab">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：雨中起舞的刺刀／-" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>雨中起舞的刺刀</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★5</span></td>
+ <td data-label="報酬／備註"><div>謎樣的寶珠・劍<br>發光寶珠・劍</div></td>
+ <td data-label="類型"><div>-</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>-</div></td>
+ <td data-label="素材／取得條件"><div>-</div></td></tr>
+<tr data-event-row data-tags="materials" data-key="8f6dd4e83f335b04">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：渾身沙傷的莽夫之魂／-" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>渾身沙傷的莽夫之魂</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★5</span></td>
+ <td data-label="報酬／備註"><div>謎樣的寶珠・鎧<br>發光寶珠・鎧</div></td>
+ <td data-label="類型"><div>-</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>-</div></td>
+ <td data-label="素材／取得條件"><div>-</div></td></tr>
+<tr data-event-row data-tags="materials" data-key="aec73b0a40830318">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：白色猛獸的哀愁與暴虐／-" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>白色猛獸的哀愁與暴虐</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★5</span></td>
+ <td data-label="報酬／備註"><div>獵人HR經驗</div></td>
+ <td data-label="類型"><div>-</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>-</div></td>
+ <td data-label="素材／取得條件"><div>-</div></td></tr>
+<tr data-event-row data-tags="materials pending" data-key="cd48112df6164625">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：極度固執的舌頭／-" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>極度固執的舌頭</strong><small class="row-group">活動任務</small><span class="pending-badge">原表資料未完整</span></td>
+ <td data-label="難度"><span class="stars">★5</span></td>
+ <td data-label="報酬／備註"><div><span class="not-recorded">原表未填</span></div></td>
+ <td data-label="類型"><div>-</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>-</div></td>
+ <td data-label="素材／取得條件"><div>-</div></td></tr>
+<tr data-event-row data-tags="materials" data-key="2858da915671106f">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：異國天空與王者／-" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>異國天空與王者</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★6</span></td>
+ <td data-label="報酬／備註"><div>生鏽的武器碎片</div></td>
+ <td data-label="類型"><div>-</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>-</div></td>
+ <td data-label="素材／取得條件"><div>-</div></td></tr>
+<tr data-event-row data-tags="materials" data-key="fda71a382acf28f2">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：極熱重鎧鎧龍／-" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>極熱重鎧鎧龍</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★6</span></td>
+ <td data-label="報酬／備註"><div>料理食材(主要)<br>自選高級餐券</div></td>
+ <td data-label="類型"><div>-</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>-</div></td>
+ <td data-label="素材／取得條件"><div>-</div></td></tr>
+<tr data-event-row data-tags="materials" data-key="07f154a093db972c">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：究棘之謎／-" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>究棘之謎</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★6</span></td>
+ <td data-label="報酬／備註"><div>獵人HR經驗</div></td>
+ <td data-label="類型"><div>-</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>-</div></td>
+ <td data-label="素材／取得條件"><div>-</div></td></tr>
+<tr data-event-row data-tags="materials" data-key="25ce67ac81710ce4">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：千道光芒全是利刃／-" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>千道光芒全是利刃</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★6</span></td>
+ <td data-label="報酬／備註"><div>發光寶珠・劍<br>老舊的寶珠・劍</div></td>
+ <td data-label="類型"><div>-</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>-</div></td>
+ <td data-label="素材／取得條件"><div>-</div></td></tr>
+<tr data-event-row data-tags="materials" data-key="2e8d42ed114f7e20">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：雪白王子的勇猛精神／-" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>雪白王子的勇猛精神</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★6</span></td>
+ <td data-label="報酬／備註"><div>發光寶珠・鎧<br>老舊的寶珠・鎧</div></td>
+ <td data-label="類型"><div>-</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>-</div></td>
+ <td data-label="素材／取得條件"><div>-</div></td></tr>
+<tr data-event-row data-tags="materials pending" data-key="c0325f09af0fed14">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：白色暴徒令人束手無策／-" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>白色暴徒令人束手無策</strong><small class="row-group">活動任務</small><span class="pending-badge">原表資料未完整</span></td>
+ <td data-label="難度"><span class="stars">★6</span></td>
+ <td data-label="報酬／備註"><div><span class="not-recorded">原表未填</span></div></td>
+ <td data-label="類型"><div>-</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>-</div></td>
+ <td data-label="素材／取得條件"><div>-</div></td></tr>
+<tr data-event-row data-tags="materials pending" data-key="9dd27e5cfe7be7dd">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：天滄無窮／-" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>天滄無窮</strong><small class="row-group">活動任務</small><span class="pending-badge">原表資料未完整</span></td>
+ <td data-label="難度"><span class="stars">★7</span></td>
+ <td data-label="報酬／備註"><div><span class="not-recorded">原表未填</span></div></td>
+ <td data-label="類型"><div>-</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>-</div></td>
+ <td data-label="素材／取得條件"><div>-</div></td></tr>
+<tr data-event-row data-tags="materials" data-key="0adb01db9eabb2bd">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：無主之爪／-" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>無主之爪</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★8</span></td>
+ <td data-label="報酬／備註"><div>老舊的武器碎片</div></td>
+ <td data-label="類型"><div>-</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>-</div></td>
+ <td data-label="素材／取得條件"><div>-</div></td></tr>
+<tr data-event-row data-tags="materials" data-key="4a51f261f6e0edac">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：白鬚美哉／-" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>白鬚美哉</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★9</span></td>
+ <td data-label="報酬／備註"><div>發光護符</div></td>
+ <td data-label="類型"><div>-</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>-</div></td>
+ <td data-label="素材／取得條件"><div>-</div></td></tr>
+<tr data-event-row data-tags="materials" data-key="529807069f079352">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：暴徒於此登峰造極／-" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>暴徒於此登峰造極</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★9</span></td>
+ <td data-label="報酬／備註"><div>發光護符</div></td>
+ <td data-label="類型"><div>-</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>-</div></td>
+ <td data-label="素材／取得條件"><div>-</div></td></tr>
+<tr data-event-row data-tags="materials" data-key="4718903cac88f21f">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：降伏之獸／-" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>降伏之獸</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★9</span></td>
+ <td data-label="報酬／備註"><div>發光護符</div></td>
+ <td data-label="類型"><div>-</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>-</div></td>
+ <td data-label="素材／取得條件"><div>-</div></td></tr>
+<tr data-event-row data-tags="materials" data-key="55e5659ed2070b4a">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：暴徒的武弁／-" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>暴徒的武弁</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★9</span></td>
+ <td data-label="報酬／備註"><div>發光護符</div></td>
+ <td data-label="類型"><div>-</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>-</div></td>
+ <td data-label="素材／取得條件"><div>-</div></td></tr>
+<tr data-event-row data-tags="materials" data-key="ecefac8cd418d5f8">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：快活怪鳥無比豪邁／-" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>快活怪鳥無比豪邁</strong><small class="row-group">活動任務</small></td>
+ <td data-label="難度"><span class="stars">★9</span></td>
+ <td data-label="報酬／備註"><div>發光護符</div></td>
+ <td data-label="類型"><div>-</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>-</div></td>
+ <td data-label="素材／取得條件"><div>-</div></td></tr>
+<tr data-event-row data-tags="materials pending" data-key="93678a1295f14779">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：特殊任務：討伐巨戟龍／-" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>特殊任務：討伐巨戟龍</strong><small class="row-group">活動任務</small><span class="pending-badge">原表資料未完整</span></td>
+ <td data-label="難度"><span class="stars">★10</span></td>
+ <td data-label="報酬／備註"><div>強化巨戟龍</div></td>
+ <td data-label="類型"><div>-</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>-</div></td>
+ <td data-label="素材／取得條件"><div>-</div></td></tr>
+<tr data-event-row data-tags="materials pending" data-key="cf7117d80195de99">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：睥睨沙之古城者／-" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>睥睨沙之古城者</strong><small class="row-group">活動任務</small><span class="pending-badge">原表資料未完整</span></td>
+ <td data-label="難度"><span class="stars">★10</span></td>
+ <td data-label="報酬／備註"><div>強化歷戰王煌雷龍</div></td>
+ <td data-label="類型"><div>-</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>-</div></td>
+ <td data-label="素材／取得條件"><div>-</div></td></tr>
+<tr data-event-row data-tags="materials pending" data-key="c638a9f6dbd8e5fe">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：死亡之河看守者奉告／-" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>死亡之河看守者奉告</strong><small class="row-group">活動任務</small><span class="pending-badge">原表資料未完整</span></td>
+ <td data-label="難度"><span class="stars">★10</span></td>
+ <td data-label="報酬／備註"><div>強化歷戰王波衣龍</div></td>
+ <td data-label="類型"><div>-</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>-</div></td>
+ <td data-label="素材／取得條件"><div>-</div></td></tr>
+<tr data-event-row data-tags="materials pending" data-key="6bae2371d120f5bb">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：黑色搖籃中的吾兒／-" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>黑色搖籃中的吾兒</strong><small class="row-group">活動任務</small><span class="pending-badge">原表資料未完整</span></td>
+ <td data-label="難度"><span class="stars">★10</span></td>
+ <td data-label="報酬／備註"><div>強化歷戰王獄焰鱆</div></td>
+ <td data-label="類型"><div>-</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>-</div></td>
+ <td data-label="素材／取得條件"><div>-</div></td></tr>
+<tr data-event-row data-tags="materials pending" data-key="d9751ca408226689">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：東方鐘鳴清，凍途寒意徹／-" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>東方鐘鳴清，凍途寒意徹</strong><small class="row-group">活動任務</small><span class="pending-badge">原表資料未完整</span></td>
+ <td data-label="難度"><span class="stars">★10</span></td>
+ <td data-label="報酬／備註"><div>強化歷戰王凍峰龍</div></td>
+ <td data-label="類型"><div>-</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>-</div></td>
+ <td data-label="素材／取得條件"><div>-</div></td></tr>
+<tr data-event-row data-tags="materials pending" data-key="13108fd5e0797f35">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：天人的厄爾庇斯／-" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>天人的厄爾庇斯</strong><small class="row-group">活動任務</small><span class="pending-badge">原表資料未完整</span></td>
+ <td data-label="難度"><span class="stars">★10</span></td>
+ <td data-label="報酬／備註"><div>強化白熾龍</div></td>
+ <td data-label="類型"><div>-</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>-</div></td>
+ <td data-label="素材／取得條件"><div>-</div></td></tr>
+<tr data-event-row data-tags="challenge other" data-key="2ee07498c8876e62">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：閃爍風暴呼嘯肆虐／挑戰者之證【煌雷龍】" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>閃爍風暴呼嘯肆虐</strong><small class="row-group">自由挑戰任務(自選裝備)</small></td>
+ <td data-label="難度"><span class="stars">★8</span></td>
+ <td data-label="報酬／備註"><div>TA計時排名</div></td>
+ <td data-label="類型"><div>飾品</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202504/forum/5786/1a1f06a28f264823bbf307aae19b812b.JPG" target="_blank" rel="noopener noreferrer">挑戰者之證【煌雷龍】</a></div></td>
+ <td data-label="素材／取得條件"><div>參加獎</div></td></tr>
+<tr data-event-row data-tags="challenge other" data-key="bf99fa597148ab80">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：閃爍風暴呼嘯肆虐／勇者之證【煌雷龍】" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>閃爍風暴呼嘯肆虐</strong><small class="row-group">自由挑戰任務(自選裝備)</small></td>
+ <td data-label="難度"><span class="stars">★8</span></td>
+ <td data-label="報酬／備註"><div>TA計時排名</div></td>
+ <td data-label="類型"><div>飾品</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202504/forum/5786/1b34c5b4f2e648cdb35b9c6549893b63.JPG" target="_blank" rel="noopener noreferrer">勇者之證【煌雷龍】</a></div></td>
+ <td data-label="素材／取得條件"><div>參加獎</div></td></tr>
+<tr data-event-row data-tags="challenge other" data-key="0db42b5e3a443f06">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：閃爍風暴呼嘯肆虐／霸者之證【煌雷龍】" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>閃爍風暴呼嘯肆虐</strong><small class="row-group">自由挑戰任務(自選裝備)</small></td>
+ <td data-label="難度"><span class="stars">★8</span></td>
+ <td data-label="報酬／備註"><div>TA計時排名</div></td>
+ <td data-label="類型"><div>飾品</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202504/forum/5786/e26e7f6112238956045725b3a694d325.JPG" target="_blank" rel="noopener noreferrer">霸者之證【煌雷龍】</a></div></td>
+ <td data-label="素材／取得條件"><div>A級獎</div></td></tr>
+<tr data-event-row data-tags="challenge other" data-key="dbd1d9e6e3731aad">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：叢雨濡濕震怒鳴啼／挑戰者之證【波衣龍】" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>叢雨濡濕震怒鳴啼</strong><small class="row-group">自由挑戰任務(自選裝備)</small></td>
+ <td data-label="難度"><span class="stars">★8</span></td>
+ <td data-label="報酬／備註"><div>TA計時排名</div></td>
+ <td data-label="類型"><div>飾品</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202508/forum/5786/44e71f4fa1304d80beaa97ab3d396eb8.JPG" target="_blank" rel="noopener noreferrer">挑戰者之證【波衣龍】</a></div></td>
+ <td data-label="素材／取得條件"><div>參加獎</div></td></tr>
+<tr data-event-row data-tags="challenge other" data-key="ab4db538b9c34ec6">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：叢雨濡濕震怒鳴啼／勇者之證【波衣龍】" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>叢雨濡濕震怒鳴啼</strong><small class="row-group">自由挑戰任務(自選裝備)</small></td>
+ <td data-label="難度"><span class="stars">★8</span></td>
+ <td data-label="報酬／備註"><div>TA計時排名</div></td>
+ <td data-label="類型"><div>飾品</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202508/forum/5786/a14de2a1950f197528258ab55c909c60.JPG" target="_blank" rel="noopener noreferrer">勇者之證【波衣龍】</a></div></td>
+ <td data-label="素材／取得條件"><div>參加獎</div></td></tr>
+<tr data-event-row data-tags="challenge other" data-key="705675810b609d9a">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：叢雨濡濕震怒鳴啼／霸者之證【波衣龍】" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>叢雨濡濕震怒鳴啼</strong><small class="row-group">自由挑戰任務(自選裝備)</small></td>
+ <td data-label="難度"><span class="stars">★8</span></td>
+ <td data-label="報酬／備註"><div>TA計時排名</div></td>
+ <td data-label="類型"><div>飾品</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202508/forum/5786/e755d8fd0fa07e36cbcc013035459cb4.JPG" target="_blank" rel="noopener noreferrer">霸者之證【波衣龍】</a></div></td>
+ <td data-label="素材／取得條件"><div>A級獎</div></td></tr>
+<tr data-event-row data-tags="challenge other" data-key="1aeca967d9c2d653">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：焚燒墮落黑岸地獄／挑戰者之證【獄焰鱆】" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>焚燒墮落黑岸地獄</strong><small class="row-group">自由挑戰任務(自選裝備)</small></td>
+ <td data-label="難度"><span class="stars">★9</span></td>
+ <td data-label="報酬／備註"><div>TA計時排名</div></td>
+ <td data-label="類型"><div>飾品</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202511/forum/5786/4c8c344cef2f997f237cef2f15326a05.JPG" target="_blank" rel="noopener noreferrer">挑戰者之證【獄焰鱆】</a></div></td>
+ <td data-label="素材／取得條件"><div>參加獎</div></td></tr>
+<tr data-event-row data-tags="challenge other" data-key="bcae2e22368277b7">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：焚燒墮落黑岸地獄／勇者之證【獄焰鱆】" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>焚燒墮落黑岸地獄</strong><small class="row-group">自由挑戰任務(自選裝備)</small></td>
+ <td data-label="難度"><span class="stars">★9</span></td>
+ <td data-label="報酬／備註"><div>TA計時排名</div></td>
+ <td data-label="類型"><div>飾品</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202511/forum/5786/9ed95e237be632bf34ef698e7e9f807c.JPG" target="_blank" rel="noopener noreferrer">勇者之證【獄焰鱆】</a></div></td>
+ <td data-label="素材／取得條件"><div>參加獎</div></td></tr>
+<tr data-event-row data-tags="challenge other" data-key="bba29c2a2dfaab57">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：焚燒墮落黑岸地獄／霸者之證【獄焰鱆】" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>焚燒墮落黑岸地獄</strong><small class="row-group">自由挑戰任務(自選裝備)</small></td>
+ <td data-label="難度"><span class="stars">★9</span></td>
+ <td data-label="報酬／備註"><div>TA計時排名</div></td>
+ <td data-label="類型"><div>飾品</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202511/forum/5786/fc7eaf9c46703f5aba1b4a8eef8141c4.JPG" target="_blank" rel="noopener noreferrer">霸者之證【獄焰鱆】</a></div></td>
+ <td data-label="素材／取得條件"><div>A級獎</div></td></tr>
+<tr data-event-row data-tags="challenge other" data-key="a2f4759e0b5737f4">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：寒氣刺骨安眠之鄉／挑戰者之證【凍峰龍】" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>寒氣刺骨安眠之鄉</strong><small class="row-group">自由挑戰任務(自選裝備)</small></td>
+ <td data-label="難度"><span class="stars">★9</span></td>
+ <td data-label="報酬／備註"><div>TA計時排名</div></td>
+ <td data-label="類型"><div>飾品</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>挑戰者之證【凍峰龍】</div></td>
+ <td data-label="素材／取得條件"><div>參加獎</div></td></tr>
+<tr data-event-row data-tags="challenge other" data-key="cc01deb4cbb1e873">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：寒氣刺骨安眠之鄉／勇者之證【凍峰龍】" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>寒氣刺骨安眠之鄉</strong><small class="row-group">自由挑戰任務(自選裝備)</small></td>
+ <td data-label="難度"><span class="stars">★9</span></td>
+ <td data-label="報酬／備註"><div>TA計時排名</div></td>
+ <td data-label="類型"><div>飾品</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>勇者之證【凍峰龍】</div></td>
+ <td data-label="素材／取得條件"><div>參加獎</div></td></tr>
+<tr data-event-row data-tags="challenge other" data-key="9ce16fe6f4df8226">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：寒氣刺骨安眠之鄉／霸者之證【凍峰龍】" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>寒氣刺骨安眠之鄉</strong><small class="row-group">自由挑戰任務(自選裝備)</small></td>
+ <td data-label="難度"><span class="stars">★9</span></td>
+ <td data-label="報酬／備註"><div>TA計時排名</div></td>
+ <td data-label="類型"><div>飾品</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>霸者之證【凍峰龍】</div></td>
+ <td data-label="素材／取得條件"><div>A級獎</div></td></tr>
+<tr data-event-row data-tags="challenge other" data-key="9c3a5f4a16a82b2f">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：野生之子活出榮耀／挑戰者之證【鎖刃龍】" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>野生之子活出榮耀</strong><small class="row-group">自由挑戰任務(自選裝備)</small></td>
+ <td data-label="難度"><span class="stars">★10</span></td>
+ <td data-label="報酬／備註"><div>TA計時排名</div></td>
+ <td data-label="類型"><div>飾品</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>挑戰者之證【鎖刃龍】</div></td>
+ <td data-label="素材／取得條件"><div>參加獎</div></td></tr>
+<tr data-event-row data-tags="challenge other" data-key="0f80536c46d69dad">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：野生之子活出榮耀／勇者之證【鎖刃龍】" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>野生之子活出榮耀</strong><small class="row-group">自由挑戰任務(自選裝備)</small></td>
+ <td data-label="難度"><span class="stars">★10</span></td>
+ <td data-label="報酬／備註"><div>TA計時排名</div></td>
+ <td data-label="類型"><div>飾品</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>勇者之證【鎖刃龍】</div></td>
+ <td data-label="素材／取得條件"><div>參加獎</div></td></tr>
+<tr data-event-row data-tags="challenge other" data-key="7e1765b1d60ae7bf">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：野生之子活出榮耀／霸者之證【鎖刃龍】" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>野生之子活出榮耀</strong><small class="row-group">自由挑戰任務(自選裝備)</small></td>
+ <td data-label="難度"><span class="stars">★10</span></td>
+ <td data-label="報酬／備註"><div>TA計時排名</div></td>
+ <td data-label="類型"><div>飾品</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>霸者之證【鎖刃龍】</div></td>
+ <td data-label="素材／取得條件"><div>A級獎</div></td></tr>
+<tr data-event-row data-tags="challenge other" data-key="7ca53de07a3e7440">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：龍谷遺址的闢獸／挑戰者之證【闢獸】" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>龍谷遺址的闢獸</strong><small class="row-group">挑戰任務(固定裝備)</small></td>
+ <td data-label="難度"><span class="stars">★5</span></td>
+ <td data-label="報酬／備註"><div>TA計時排名</div></td>
+ <td data-label="類型"><div>飾品</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202504/forum/5786/e139ee9bc1f30382b957eb3261de198e.JPG" target="_blank" rel="noopener noreferrer">挑戰者之證【闢獸】</a></div></td>
+ <td data-label="素材／取得條件"><div>參加獎</div></td></tr>
+<tr data-event-row data-tags="challenge other" data-key="5e5f48d7242a4db6">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：龍谷遺址的闢獸／勇者之證【闢獸】" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>龍谷遺址的闢獸</strong><small class="row-group">挑戰任務(固定裝備)</small></td>
+ <td data-label="難度"><span class="stars">★5</span></td>
+ <td data-label="報酬／備註"><div>TA計時排名</div></td>
+ <td data-label="類型"><div>飾品</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202504/forum/5786/86a08e42aaf3b350827423dec43060fc.JPG" target="_blank" rel="noopener noreferrer">勇者之證【闢獸】</a></div></td>
+ <td data-label="素材／取得條件"><div>參加獎</div></td></tr>
+<tr data-event-row data-tags="challenge other" data-key="c93abdd7fdd6f7f8">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：龍谷遺址的闢獸／霸者之證【闢獸】" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>龍谷遺址的闢獸</strong><small class="row-group">挑戰任務(固定裝備)</small></td>
+ <td data-label="難度"><span class="stars">★5</span></td>
+ <td data-label="報酬／備註"><div>TA計時排名</div></td>
+ <td data-label="類型"><div>飾品</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202504/forum/5786/77c372c34fcf50fd6aaaa7d927db36e3.JPG" target="_blank" rel="noopener noreferrer">霸者之證【闢獸】</a></div></td>
+ <td data-label="素材／取得條件"><div>A級獎</div></td></tr>
+<tr data-event-row data-tags="challenge other" data-key="c801b18004b69d36">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：淡沫朱華，心若浮波／挑戰者之證【泡狐龍】" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>淡沫朱華，心若浮波</strong><small class="row-group">挑戰任務(固定裝備)</small></td>
+ <td data-label="難度"><span class="stars">★5</span></td>
+ <td data-label="報酬／備註"><div>TA計時排名</div></td>
+ <td data-label="類型"><div>飾品</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202507/forum/5786/1fa96aaf5ad7daea8215ff975b76f965.JPG" target="_blank" rel="noopener noreferrer">挑戰者之證【泡狐龍】</a></div></td>
+ <td data-label="素材／取得條件"><div>參加獎</div></td></tr>
+<tr data-event-row data-tags="challenge other" data-key="58d2c7cbc137acd2">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：淡沫朱華，心若浮波／勇者之證【泡狐龍】" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>淡沫朱華，心若浮波</strong><small class="row-group">挑戰任務(固定裝備)</small></td>
+ <td data-label="難度"><span class="stars">★5</span></td>
+ <td data-label="報酬／備註"><div>TA計時排名</div></td>
+ <td data-label="類型"><div>飾品</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202507/forum/5786/9a39d79a1462fa0938fb39d14cab8ad8.JPG" target="_blank" rel="noopener noreferrer">勇者之證【泡狐龍】</a></div></td>
+ <td data-label="素材／取得條件"><div>參加獎</div></td></tr>
+<tr data-event-row data-tags="challenge other" data-key="7cad7de5dba68d66">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：淡沫朱華，心若浮波／霸者之證【泡狐龍】" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>淡沫朱華，心若浮波</strong><small class="row-group">挑戰任務(固定裝備)</small></td>
+ <td data-label="難度"><span class="stars">★5</span></td>
+ <td data-label="報酬／備註"><div>TA計時排名</div></td>
+ <td data-label="類型"><div>飾品</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202507/forum/5786/fd63d426fe9f503464346d6e1796bfa6.JPG" target="_blank" rel="noopener noreferrer">霸者之證【泡狐龍】</a></div></td>
+ <td data-label="素材／取得條件"><div>A級獎</div></td></tr>
+<tr data-event-row data-tags="challenge other" data-key="cd50a77066f69819">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：刃翼萬千／挑戰者之證【千刃龍】" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>刃翼萬千</strong><small class="row-group">挑戰任務(固定裝備)</small></td>
+ <td data-label="難度"><span class="stars">★6</span></td>
+ <td data-label="報酬／備註"><div>TA計時排名</div></td>
+ <td data-label="類型"><div>飾品</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202510/forum/5786/13b4968ba0b5d328be553b353677e3eb.JPG" target="_blank" rel="noopener noreferrer">挑戰者之證【千刃龍】</a></div></td>
+ <td data-label="素材／取得條件"><div>參加獎</div></td></tr>
+<tr data-event-row data-tags="challenge other" data-key="765c7acfcb55fccd">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：刃翼萬千／勇者之證【千刃龍】" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>刃翼萬千</strong><small class="row-group">挑戰任務(固定裝備)</small></td>
+ <td data-label="難度"><span class="stars">★6</span></td>
+ <td data-label="報酬／備註"><div>TA計時排名</div></td>
+ <td data-label="類型"><div>飾品</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202510/forum/5786/d220ddc3b747f0220a3fd8f2e8d960ee.JPG" target="_blank" rel="noopener noreferrer">勇者之證【千刃龍】</a></div></td>
+ <td data-label="素材／取得條件"><div>參加獎</div></td></tr>
+<tr data-event-row data-tags="challenge other" data-key="1bb5089fc39640e0">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：刃翼萬千／霸者之證【千刃龍】" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>刃翼萬千</strong><small class="row-group">挑戰任務(固定裝備)</small></td>
+ <td data-label="難度"><span class="stars">★6</span></td>
+ <td data-label="報酬／備註"><div>TA計時排名</div></td>
+ <td data-label="類型"><div>飾品</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202510/forum/5786/c91f6b94081892e9e7e41e4afd89c4b3.JPG" target="_blank" rel="noopener noreferrer">霸者之證【千刃龍】</a></div></td>
+ <td data-label="素材／取得條件"><div>A級獎</div></td></tr>
+<tr data-event-row data-tags="competition" data-key="76a6be57cdec53cf">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：活動：頂點的導火線／-" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>活動：頂點的導火線</strong><small class="row-group">比賽用任務</small></td>
+ <td data-label="難度"><span class="stars">★4</span></td>
+ <td data-label="報酬／備註"><div>-</div></td>
+ <td data-label="類型"><div>-</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>-</div></td>
+ <td data-label="素材／取得條件"><div>-</div></td></tr>
+<tr data-event-row data-tags="competition" data-key="60763168dba2835a">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：活動：渴求金色果實的鳥／-" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>活動：渴求金色果實的鳥</strong><small class="row-group">比賽用任務</small></td>
+ <td data-label="難度"><span class="stars">★4</span></td>
+ <td data-label="報酬／備註"><div>-</div></td>
+ <td data-label="類型"><div>-</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>-</div></td>
+ <td data-label="素材／取得條件"><div>-</div></td></tr>
+<tr data-event-row data-tags="competition" data-key="f454b32e4c4f7aa2">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：活動：何謂真正王者／-" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>活動：何謂真正王者</strong><small class="row-group">比賽用任務</small></td>
+ <td data-label="難度"><span class="stars">★5</span></td>
+ <td data-label="報酬／備註"><div>-</div></td>
+ <td data-label="類型"><div>-</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>-</div></td>
+ <td data-label="素材／取得條件"><div>-</div></td></tr>
+<tr data-event-row data-tags="competition" data-key="2dfaf6d20f905200">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：活動：堅固鎧甲與你的意志／-" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>活動：堅固鎧甲與你的意志</strong><small class="row-group">比賽用任務</small></td>
+ <td data-label="難度"><span class="stars">★5</span></td>
+ <td data-label="報酬／備註"><div>-</div></td>
+ <td data-label="類型"><div>-</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>-</div></td>
+ <td data-label="素材／取得條件"><div>-</div></td></tr>
+<tr data-event-row data-tags="competition" data-key="47c17b07b4c39e7c">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：活動：敞開昏暗之門／-" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>活動：敞開昏暗之門</strong><small class="row-group">比賽用任務</small></td>
+ <td data-label="難度"><span class="stars">★6</span></td>
+ <td data-label="報酬／備註"><div>-</div></td>
+ <td data-label="類型"><div>-</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>-</div></td>
+ <td data-label="素材／取得條件"><div>-</div></td></tr>
+<tr data-event-row data-tags="competition" data-key="1944ae6df25683e6">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：活動：冰封的聲望／-" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>活動：冰封的聲望</strong><small class="row-group">比賽用任務</small></td>
+ <td data-label="難度"><span class="stars">★6</span></td>
+ <td data-label="報酬／備註"><div>-</div></td>
+ <td data-label="類型"><div>-</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>-</div></td>
+ <td data-label="素材／取得條件"><div>-</div></td></tr>
+<tr data-event-row data-tags="competition" data-key="d114175ce296d37e">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：活動：八大黑咒／-" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>活動：八大黑咒</strong><small class="row-group">比賽用任務</small></td>
+ <td data-label="難度"><span class="stars">★6</span></td>
+ <td data-label="報酬／備註"><div>-</div></td>
+ <td data-label="類型"><div>-</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>-</div></td>
+ <td data-label="素材／取得條件"><div>-</div></td></tr>
+<tr data-event-row data-tags="competition" data-key="52218ed1d9f52c3d">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：活動：逐夢者的階梯／-" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>活動：逐夢者的階梯</strong><small class="row-group">比賽用任務</small></td>
+ <td data-label="難度"><span class="stars">★7</span></td>
+ <td data-label="報酬／備註"><div>-</div></td>
+ <td data-label="類型"><div>-</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>-</div></td>
+ <td data-label="素材／取得條件"><div>-</div></td></tr>
+<tr data-event-row data-tags="season armor" data-key="50b5d2a38ffcb1dd">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：交匯慶典【花舞之儀】／⦁櫻浪α系列" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>交匯慶典【花舞之儀】</strong><small class="row-group">季節活動</small></td>
+ <td data-label="難度"><span class="stars">-</span></td>
+ <td data-label="報酬／備註"><div>慶典票【花舞】</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>⦁<a class="reward-link" href="https://truth.bahamut.com.tw/s01/202504/forum/5786/b302c4ab6e66afd405f96a90f98721f4.JPG" target="_blank" rel="noopener noreferrer">櫻浪α系列</a></div></td>
+ <td data-label="素材／取得條件"><div>慶典票【花舞】*5</div></td></tr>
+<tr data-event-row data-tags="season armor" data-key="96a2c17c66c88e16">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：交匯慶典【花舞之儀】／◆櫻浪α系列" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>交匯慶典【花舞之儀】</strong><small class="row-group">季節活動</small></td>
+ <td data-label="難度"><span class="stars">-</span></td>
+ <td data-label="報酬／備註"><div>慶典票【花舞】</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>◆<a class="reward-link" href="https://truth.bahamut.com.tw/s01/202504/forum/5786/c90e4009518cbf46642cd99d679fb284.JPG" target="_blank" rel="noopener noreferrer">櫻浪α系列</a></div></td>
+ <td data-label="素材／取得條件"><div>慶典票【花舞】*5</div></td></tr>
+<tr data-event-row data-tags="season palico" data-key="b6e1cf2d32828a8d">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：交匯慶典【花舞之儀】／紙塑貓α系列" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>交匯慶典【花舞之儀】</strong><small class="row-group">季節活動</small></td>
+ <td data-label="難度"><span class="stars">-</span></td>
+ <td data-label="報酬／備註"><div>慶典票【花舞】</div></td>
+ <td data-label="類型"><div>隨從裝備</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202504/forum/5786/57ae2442492b0e6bbcf57ef5f78080bb.JPG" target="_blank" rel="noopener noreferrer">紙塑貓α系列</a></div></td>
+ <td data-label="素材／取得條件"><div>慶典票【花舞】*2</div></td></tr>
+<tr data-event-row data-tags="season armor" data-key="d6015c4af204a0bd">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：交匯慶典【火蹈之儀】／⦁火蹈α系列" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>交匯慶典【火蹈之儀】</strong><small class="row-group">季節活動</small></td>
+ <td data-label="難度"><span class="stars">-</span></td>
+ <td data-label="報酬／備註"><div>慶典票【火蹈】</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>⦁<a class="reward-link" href="https://truth.bahamut.com.tw/s01/202507/forum/5786/d86db614e7ed8e83a81c40b16f7151e9.JPG" target="_blank" rel="noopener noreferrer">火蹈α系列</a></div></td>
+ <td data-label="素材／取得條件"><div>慶典票【火蹈】*5</div></td></tr>
+<tr data-event-row data-tags="season armor" data-key="b716d049bdb0bd08">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：交匯慶典【火蹈之儀】／◆火蹈α系列" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>交匯慶典【火蹈之儀】</strong><small class="row-group">季節活動</small></td>
+ <td data-label="難度"><span class="stars">-</span></td>
+ <td data-label="報酬／備註"><div>慶典票【火蹈】</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>◆<a class="reward-link" href="https://truth.bahamut.com.tw/s01/202507/forum/5786/7c7b5a30e326826a5a4d6fa96adbfedc.JPG" target="_blank" rel="noopener noreferrer">火蹈α系列</a></div></td>
+ <td data-label="素材／取得條件"><div>慶典票【火蹈】*5</div></td></tr>
+<tr data-event-row data-tags="season palico" data-key="a9e825b403357faf">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：交匯慶典【火蹈之儀】／火蹈貓α系列" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>交匯慶典【火蹈之儀】</strong><small class="row-group">季節活動</small></td>
+ <td data-label="難度"><span class="stars">-</span></td>
+ <td data-label="報酬／備註"><div>慶典票【火蹈】</div></td>
+ <td data-label="類型"><div>隨從裝備</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202507/forum/5786/e1f01fcf097a26f46d2b8ce3ffb85cc5.JPG" target="_blank" rel="noopener noreferrer">火蹈貓α系列</a></div></td>
+ <td data-label="素材／取得條件"><div>慶典票【火蹈】*2</div></td></tr>
+<tr data-event-row data-tags="season armor" data-key="0df20b62df98b5a8">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：交匯慶典【夢燈之儀】／⦁歌德幽魂α系列" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>交匯慶典【夢燈之儀】</strong><small class="row-group">季節活動</small></td>
+ <td data-label="難度"><span class="stars">-</span></td>
+ <td data-label="報酬／備註"><div>慶典票【夢燈】</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>⦁<a class="reward-link" href="https://truth.bahamut.com.tw/s01/202510/forum/5786/92ccf2a92698d45ee56f99db26b2e097.JPG" target="_blank" rel="noopener noreferrer">歌德幽魂α系列</a></div></td>
+ <td data-label="素材／取得條件"><div>慶典票【夢燈】*5</div></td></tr>
+<tr data-event-row data-tags="season armor" data-key="b049fd16e4c6d8f9">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：交匯慶典【夢燈之儀】／◆歌德幽魂α系列" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>交匯慶典【夢燈之儀】</strong><small class="row-group">季節活動</small></td>
+ <td data-label="難度"><span class="stars">-</span></td>
+ <td data-label="報酬／備註"><div>慶典票【夢燈】</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>◆<a class="reward-link" href="https://truth.bahamut.com.tw/s01/202510/forum/5786/2b1f2a9a1b9150e2abac2c64a82cdb7b.JPG" target="_blank" rel="noopener noreferrer">歌德幽魂α系列</a></div></td>
+ <td data-label="素材／取得條件"><div>慶典票【夢燈】*5</div></td></tr>
+<tr data-event-row data-tags="season palico" data-key="048005e1808d0364">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：交匯慶典【夢燈之儀】／提線貓偶α系列" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>交匯慶典【夢燈之儀】</strong><small class="row-group">季節活動</small></td>
+ <td data-label="難度"><span class="stars">-</span></td>
+ <td data-label="報酬／備註"><div>慶典票【夢燈】</div></td>
+ <td data-label="類型"><div>隨從裝備</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202510/forum/5786/07e1c5c82030f65a83f79b00ee8921c0.JPG" target="_blank" rel="noopener noreferrer">提線貓偶α系列</a></div></td>
+ <td data-label="素材／取得條件"><div>慶典票【夢燈】*2</div></td></tr>
+<tr data-event-row data-tags="season armor" data-key="1ad2dfb83153bac5">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：交匯慶典【祝謠之儀】／⦁慶典α系列" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>交匯慶典【祝謠之儀】</strong><small class="row-group">季節活動</small></td>
+ <td data-label="難度"><span class="stars">-</span></td>
+ <td data-label="報酬／備註"><div>慶典票【祝謠】</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>⦁<a class="reward-link" href="https://truth.bahamut.com.tw/s01/202512/forum/5786/bf7dfe91490941e740cfe458539ba179.JPG" target="_blank" rel="noopener noreferrer">慶典α系列</a></div></td>
+ <td data-label="素材／取得條件"><div>慶典票【祝謠】*5</div></td></tr>
+<tr data-event-row data-tags="season armor" data-key="863046ba5e737df9">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：交匯慶典【祝謠之儀】／◆慶典α系列" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>交匯慶典【祝謠之儀】</strong><small class="row-group">季節活動</small></td>
+ <td data-label="難度"><span class="stars">-</span></td>
+ <td data-label="報酬／備註"><div>慶典票【祝謠】</div></td>
+ <td data-label="類型"><div>防具</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div>◆<a class="reward-link" href="https://truth.bahamut.com.tw/s01/202512/forum/5786/1cf98af23fdc8092e928e81d3b5e84da.JPG" target="_blank" rel="noopener noreferrer">慶典α系列</a></div></td>
+ <td data-label="素材／取得條件"><div>慶典票【祝謠】*5</div></td></tr>
+<tr data-event-row data-tags="season palico" data-key="7e6fa413a86e9066">
+ <td data-label="收集"><label class="collect-control"><input type="checkbox" aria-label="標記已完成：交匯慶典【祝謠之儀】／雛步鷺鷹龍α系列" data-complete><span>已完成</span></label></td>
+ <td data-label="任務／活動"><strong>交匯慶典【祝謠之儀】</strong><small class="row-group">季節活動</small></td>
+ <td data-label="難度"><span class="stars">-</span></td>
+ <td data-label="報酬／備註"><div>慶典票【祝謠】</div></td>
+ <td data-label="類型"><div>隨從裝備</div></td>
+ <td data-label="裝備／獎勵" class="reward-cell"><div><a class="reward-link" href="https://truth.bahamut.com.tw/s01/202512/forum/5786/b6a6a4bca4cab0575eb5a6f07ecc7b4a.JPG" target="_blank" rel="noopener noreferrer">雛步鷺鷹龍α系列</a></div></td>
+ <td data-label="素材／取得條件"><div>慶典票【祝謠】*2</div></td></tr></tbody></table></div><div class="empty-state" id="emptyState" hidden><h3>沒有符合條件的項目</h3><p>試試較短的關鍵字，或清除分類與難度篩選。</p></div><p class="storage-note" id="storageNote">收集勾選儲存在目前瀏覽器；清除網站資料後會重設。每列分開記錄，方便追蹤不同外觀。</p></section>
+<footer class="events-footer"><p>資料整理自 SeSe 的巴哈姆特活動表，裝備與遊戲名稱屬其各自權利人。外部圖片與頁面由原站提供。</p><a href="./index.html">回到 Wilds Hub 首頁</a></footer>
+</main></body></html>
