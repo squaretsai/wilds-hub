@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>巨戟武器管理台｜Wilds Hub</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><div class="emblem">◆</div><div><b>荒野武器研究室</b><small>MH WILDS · WORKSHOP</small></div></div>
+  <a class="back-home" href="../index.html">回到 Wilds Hub 首頁</a><p class="nav-label">工作區</p>
+  <nav id="nav"><button data-page="inventory" class="active"><span>▦</span>現有武器清冊</button><button data-page="schedule"><img class="nav-icon" src="icons/ore.svg" alt="" aria-hidden="true">巨戟復原強化共用排程</button><button data-page="resetForecast"><img class="nav-icon" src="icons/ore.svg" alt="" aria-hidden="true">巨戟個別預測</button><button data-page="skillSchedule"><img class="nav-icon" src="icons/fragment.svg" alt="" aria-hidden="true">巨戟技能共用排程</button><button data-page="skillForecast"><img class="nav-icon" src="icons/fragment.svg" alt="" aria-hidden="true">巨戟個別技能預測</button><button data-page="ordinary"><img class="nav-icon" src="icons/mechanical.svg" alt="" aria-hidden="true">普通機械預測</button></nav>
+  <div class="side-bottom"><span class="status-dot"></span> 瀏覽器本機讀取<small>Excel 僅在此瀏覽器內處理<br>不會上傳或修改原始檔案</small></div>
+</aside>
+<main>
+ <header class="top"><div><p class="eyebrow">ARTIAN WORKSHOP / 武器研究</p><h1 id="title">巨戟武器管理台</h1><p id="intro">武器清冊、巨戟強化與技能預測，集中管理。</p></div><div class="refresh-box"><div><small>最新 Excel 更新</small><strong id="updated">尚未匯入</strong></div><button id="choose" class="primary" hidden>選取 Excel 資料夾</button><button id="refresh" class="primary" hidden>↻ 重新讀取</button><input id="files" type="file" webkitdirectory multiple hidden></div></header>
+ <div id="error" role="alert" hidden></div>
+ <section id="import-welcome" class="import-welcome" aria-labelledby="import-title"><img src="icons/mechanical.svg" alt="" aria-hidden="true"><p class="eyebrow">YOUR ARTIAN WORKSHOP</p><h2 id="import-title">匯入你的武器資料</h2><p>選取包含以下三份 Excel 的資料夾，即可查看清冊、排程與預測。</p><ul><li>MHWilds_Weapon_Inventory.xlsx</li><li>Gogma_Reset_Shared_Schedule.xlsx</li><li>MHWilds_RNG_500_v4.xlsx</li></ul><div class="import-actions"><button id="start-import" class="primary">選取 Excel 資料夾</button><button id="select-workbooks" class="secondary">直接選取 Excel 檔案</button><input id="workbooks" type="file" accept=".xlsx,.json" multiple hidden></div><p class="import-note">檔案只在瀏覽器內讀取，不會上傳。<br>關閉或重新整理頁面後，請再次選取資料夾。<br>如有 data.json 或 weapon_inventory.json，放在同一資料夾即可一併讀入計數器。</p></section><section class="metrics" id="metrics" aria-label="計數器"></section>
+ <details class="counter-panel"><summary>查看所有武器生產計數器 <span>普通 R8 各武器獨立</span></summary><div class="counter-grid" id="allCounters"></div><p class="hint" id="snapshot"></p></details>
+ <section class="panel">
+  <div class="panel-head"><div><p class="eyebrow" id="kicker">持有清冊</p><h2 id="sheetTitle">機械武器明細</h2></div><div class="tabs" id="tabs"></div></div>
+  <div class="sheet-meta"><span id="description"></span><span id="sourceUpdated"></span></div>
+  <div class="filterbar" id="filters"></div>
+  <div class="results"><span id="resultCount" aria-live="polite"></span><button class="reset" id="clear">清除篩選</button></div>
+  <div class="tablewrap"><table id="table"><thead></thead><tbody></tbody></table><div id="empty" hidden>沒有符合條件的資料。</div></div>
+  <div class="pagination" id="pagination"></div><p class="note" id="note"></p>
+ </section>
+ <footer id="sources"></footer>
+</main>
+<script src="xlsx-local.js"></script><script src="reset-forecast.js"></script><script src="skill-forecast.js"></script><script src="app.js"></script></body></html>
