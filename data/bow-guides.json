@@ -1,6 +1,43 @@
 {
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-14",
   "guides": [
+    {
+      "id": "salad-ascendance-bow-actions",
+      "date": "2026-12-14",
+      "title": "Ascendance 弓新動作：剛鳳射、相殺與轉瞬連段攻略",
+      "summary": "9 個弓變更與新要素：20 瓶、飛燕補瓶、零耐力維持蓄力、Boost 相殺、剛鳳射與轉瞬，附原圖按鍵核對。",
+      "takeaway": "先練相殺接剛鳳射，以及剛射後 R2＋○ 直接派生；殘留觸發箭能零耐力維持蓄力，但不會提高蓄力階段。",
+      "fullGuideUrl": "guides/bow/pages/13-salad-ascendance-bow-actions.html",
+      "tags": [
+        "弓",
+        "Ascendance",
+        "OBT",
+        "操作",
+        "剛鳳射",
+        "相殺",
+        "轉瞬"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=CROC-6cZnd0",
+      "sections": [
+        {
+          "heading": "最優先練的三條路線",
+          "items": [
+            "Boost 相殺動作後 → ○ 剛鳳射。",
+            "Boost 中：射擊 → ○ 剛射 → R2＋○ 剛鳳射；跳過剛連射。",
+            "倒地時：剛射途中 L3＋R3 進 Boost → R2＋○ 剛鳳射。"
+          ]
+        },
+        {
+          "heading": "耐力與蓄力管理",
+          "items": [
+            "殘留觸發箭 R2＋□ 不耗耐力、維持現有蓄力，但不會提高蓄力。",
+            "飛燕射擊可自動裝填並維持蓄力；示範為蓄力步伐 × 後 L2＋△。",
+            "轉瞬 R2＋○＋△ 很強但耗耐力；作者推薦看破閃避成功後使用。",
+            "本片是動作教學，沒有新配裝表。完整頁包含畫面核對、搜尋與練習勾選清單。"
+          ]
+        }
+      ]
+    },
     {
       "id": "salad-teostra-obt-preparation",
       "date": "2026-12-11",
