@@ -1,7 +1,8 @@
 'use strict';
 const $=s=>document.querySelector(s);
 const chartNames={greatsword:'大劍',sword:'單手劍',dualblades:'雙劍',longsword:'太刀',hammer:'大錘',horn:'狩獵笛',lance:'長槍',gunlance:'銃槍',switchaxe:'斬擊斧',chargeblade:'充能斧',insectglaive:'操蟲棍',bow:'弓',heavybowgun:'重弩',lightbowgun:'輕弩'};
-const pages={buildPlan:['弓與太刀製作排程','查看普通生產、巨戟復原及技能重製。','製作排程'],inventory:['現有武器清冊','管理目前持有的機械武器與詞條。','持有清冊'],schedule:['巨戟復原強化共用排程','依共用計數器排序，重製與維持組合強化合併。','強化時間線'],resetForecast:['巨戟個別預測','依每把武器及屬性預測未來100次重置，任意搭配攻、會、屬、銳數量搜尋。','重製候選查詢'],skillSchedule:['巨戟技能共用排程','指定系列與霸主之魂依共用技能計數器排序；同位置候選只能選一把。','技能時間線'],skillForecast:['巨戟個別技能預測','依武器、屬性、系列技能及群組技能篩選未來1000次。','技能候選查詢'],ordinary:['普通機械預測','依武器種類分開預測，從各自計數器起算。','製作預測']};
+const forgeName = 'MHWilds_機械武器製作排程.xlsx';
+const pages={forgePlan:['機械武器製作排程','用碎片打造，強化到 5/5 核對詞條。','普通生產'],buildPlan:['弓與太刀製作排程','查看普通生產、巨戟復原及技能重製。','製作排程'],inventory:['現有武器清冊','管理目前持有的機械武器與詞條。','持有清冊'],schedule:['巨戟復原強化共用排程','依共用計數器排序，重製與維持組合強化合併。','強化時間線'],resetForecast:['巨戟個別預測','依每把武器及屬性預測未來100次重置，任意搭配攻、會、屬、銳數量搜尋。','重製候選查詢'],skillSchedule:['巨戟技能共用排程','指定系列與霸主之魂依共用技能計數器排序；同位置候選只能選一把。','技能時間線'],skillForecast:['巨戟個別技能預測','依武器、屬性、系列技能及群組技能篩選未來1000次。','技能候選查詢'],ordinary:['普通機械預測','依武器種類分開預測，從各自計數器起算。','製作預測']};
 let data=null,page='inventory',sheetIndex=1,sort=null,offset=0,filters={},pageSize=50,dirHandle=null;
 // GitHub Pages version: read selected local files; no server or personal snapshot.
 const offline=true;
@@ -11,7 +12,9 @@ function el(tag,text,cls){const x=document.createElement(tag);if(text!==undefine
 function time(s){return s?new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date(s)):'未取得'}
 function metric(label,value,detail){const x=el('div',undefined,'metric');x.append(el('small',label),el('strong',value??'—'),el('em',detail));return x}
 function renderMetrics(){const s=data.state,c=s.createCounts||{},o=s.origins||{};$('#metrics').replaceChildren(metric('巨戟復原',s.gogmaCounter,'共用：重製／維持組合'),metric('巨戟技能',s.skillCounter,'獨立於復原'),metric('充能斧',o['充能斧']??c.chargeblade,'普通生產計數器'),metric('弓',o['弓']??c.bow,'普通生產計數器'),metric('太刀',o['太刀']??c.longsword,'普通生產計數器'));$('#allCounters').replaceChildren(...Object.entries(chartNames).map(([k,n])=>{const x=el('div',undefined,'counter-cell');x.append(el('span',n),el('b',o[n]??c[k]??'—'));return x}));$('#snapshot').textContent=`Seed ${s.baseSeed??'—'}　角色欄位 ${s.slot??'—'}　存檔快照 ${time(s.snapshotTime)}｜此為 Excel／快照中的計數，不是遊戲即時記憶體。`;$('#updated').textContent=time(data.latest);$('#sources').replaceChildren(el('div','來源檔案（台灣時間）'),...Object.values(data.books).map(b=>el('div',`${b.file}　${time(b.updated)}`)),el('div',`本次讀取：${time(data.readAt)}　｜　重新讀取會直接重新載入 Excel`));}
-function book(){if(page==='buildPlan')return data.books.buildPlan??missingPlan;const source=data.books.schedule;const skillSheets=source.sheets.filter(s=>s.name==='技能共用排程'||s.name==='技能全部候選');if(page==='skillSchedule')return skillSheets.length?{...source,sheets:skillSheets}:SkillForecast.build(data.state).schedule;if(page==='schedule')return {...source,sheets:source.sheets.filter(s=>!skillSheets.includes(s))};return page==='skillForecast'?SkillForecast.build(data.state).individual:page==='resetForecast'?ResetForecast.build(data.state):data.books[page]}
+function book(){
+  if (page === 'forgePlan') return data.books.forgePlan ?? {updated:null,sheets:[{name:'機械武器製作排程',description:'請把第 5 份 Excel 放入同一個資料夾，再重新匯入。',headers:[],rows:[]}]};
+  if(page==='buildPlan')return data.books.buildPlan??missingPlan;const source=data.books.schedule;const skillSheets=source.sheets.filter(s=>s.name==='技能共用排程'||s.name==='技能全部候選');if(page==='skillSchedule')return skillSheets.length?{...source,sheets:skillSheets}:SkillForecast.build(data.state).schedule;if(page==='schedule')return {...source,sheets:source.sheets.filter(s=>!skillSheets.includes(s))};return page==='skillForecast'?SkillForecast.build(data.state).individual:page==='resetForecast'?ResetForecast.build(data.state):data.books[page]}
 function sheet(){return book().sheets[sheetIndex]}
 function index(s,names){return s.headers.findIndex(h=>names.includes(h))}
 function selectField(id,label,opts){const f=el('div',undefined,'field'),l=el('label',label),s=el('select');l.htmlFor=id;s.id=id;s.append(new Option('全部',''),...opts.map(v=>new Option(v,v)));s.value=filters[id]||'';s.addEventListener('change',()=>{filters[id]=s.value;offset=0;renderRows()});f.append(l,s);return f}
@@ -41,8 +44,17 @@ async function fromFiles(files) {
   refresh.textContent = '讀取中…';
   try {
     const next = await LocalXlsx.loadFiles(files, data);
-    if (Array.from(files).some(file => file.name === LocalXlsx.planName)) {
-      page = 'buildPlan';
+    const forgeFile = Array.from(files).find(file => file.name === forgeName);
+    if (forgeFile) {
+      const plan = await LocalXlsx.readBook(forgeFile);
+      for (const sheet of plan.sheets) sheet.rows = sheet.rows.filter(row => Number.isInteger(row[1]));
+      next.books.forgePlan = plan;
+      next.latest = [next.latest, plan.updated].filter(Boolean).sort().at(-1);
+    } else if (data?.books.forgePlan) {
+      next.books.forgePlan = data.books.forgePlan;
+    }
+    if (forgeFile || Array.from(files).some(file => file.name === LocalXlsx.planName)) {
+      page = forgeFile ? 'forgePlan' : 'buildPlan';
       sheetIndex = 0;
       filters = {};
       sort = null;
@@ -88,7 +100,7 @@ async function load() {
     }
     const needed = Object.values(LocalXlsx.names);
     const files = [];
-    for (const name of [...needed, 'data.json', 'weapon_inventory.json']) {
+    for (const name of [...needed, forgeName, 'data.json', 'weapon_inventory.json']) {
       try {
         files.push(await (await workbookDir.getFileHandle(name)).getFile());
       } catch (error) {
@@ -110,6 +122,26 @@ async function load() {
     $('#error').textContent = error.message;
   }
 }
+
+const forgeButton = el('button', pages.forgePlan[0]);
+forgeButton.dataset.page = 'forgePlan';
+const forgeIcon = el('img', undefined, 'nav-icon');
+forgeIcon.src = 'icons/mechanical.svg';
+forgeIcon.alt = '';
+forgeButton.prepend(forgeIcon);
+$('#nav').prepend(forgeButton);
+for (const key of ['forgePlan', 'schedule', 'skillSchedule']) {
+  const button = $('#nav [data-page="' + key + '"]');
+  button.style.borderInlineStart = '3px solid #eeb84c';
+  button.querySelector('.nav-icon').style.filter = 'drop-shadow(0 0 4px #eeb84c)';
+  const mark = el('span', '★');
+  mark.style.color = '#ffd575';
+  mark.setAttribute('aria-hidden', 'true');
+  button.append(mark);
+}
+const importIntro = $('#import-welcome p:not(.eyebrow)');
+importIntro.textContent = '一次選取下列五份 Excel，或選取放有五份檔案的資料夾。';
+$('#import-welcome ul').append(el('li', forgeName));
 
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!data)return;page=b.dataset.page;sheetIndex=page==='inventory'?1:0;filters={};sort=null;offset=0;renderPage()});$('#clear').addEventListener('click',()=>{filters={};offset=0;renderFilters();renderRows()});$('#refresh').addEventListener('click',load);$('#choose').addEventListener('click',chooseDir);$('#files').addEventListener('change',()=>fromFiles($('#files').files));$('#choose').hidden=false;showWorkspace(false);$('#choosePlan').hidden=false;$('#start-import').addEventListener('click',chooseDir);
 $('#select-workbooks').addEventListener('click',()=>{$('#workbooks').value='';$('#workbooks').click()});
