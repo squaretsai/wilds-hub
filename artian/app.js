@@ -35,9 +35,80 @@ function renderRows(){const s=sheet(),thead=$('#table thead'),tbody=$('#table tb
 }
 function renderPage(){$('#choosePlan').hidden=page!=='buildPlan';const info=pages[page],b=book();if(sheetIndex>=b.sheets.length)sheetIndex=0;const s=sheet();$('#title').textContent=info[0];$('#intro').textContent=info[1];$('#kicker').textContent=info[2];$('#sheetTitle').textContent=s.name;$('#description').textContent=s.description??'';$('#sourceUpdated').textContent=page.startsWith('skill')?`計算基準：技能 ${data.state.skillCounter}｜本機預測`:page==='resetForecast'?`計算基準：復原 ${data.state.gogmaCounter}｜本機預測`:`檔案更新：${time(b.updated)}`;$('#note').textContent=s.note??'';$('#tabs').replaceChildren(...b.sheets.map((sh,i)=>{const x=el('button',sh.name,i===sheetIndex?'active':'');x.setAttribute('aria-pressed',String(i===sheetIndex));x.addEventListener('click',()=>{sheetIndex=i;filters={};sort=null;offset=0;renderPage()});return x}));document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));renderFilters();renderRows();}
 function applyData(body){data=body;showWorkspace(true);$('#error').hidden=true;renderMetrics();renderPage();if(offline)$('#sources').append(el('div',dirHandle?'已連接資料夾；按重新讀取即可重新載入檔案。':'資料僅在瀏覽器內處理。Excel 更新後請重新選取資料夾；重新整理頁面後需再次匯入。'))}
-async function fromFiles(files){const r=$('#refresh');r.disabled=true;r.textContent='讀取中…';try{applyData(await LocalXlsx.loadFiles(files,data))}catch(e){$('#error').hidden=false;$('#error').textContent=e.message}finally{r.disabled=false;r.textContent='↻ 重新讀取'}}
-async function chooseDir(){try{if(window.showDirectoryPicker){dirHandle=await window.showDirectoryPicker({mode:'read'});await load();return}}catch(e){if(e.name==='AbortError')return;dirHandle=null}$('#files').value='';$('#files').click()}
-async function load(){if(offline){if(!dirHandle){if(page==='buildPlan')$('#choosePlan').click();else await chooseDir();return}try{const files=[];for(const name of [...Object.values(LocalXlsx.names),LocalXlsx.planName,'data.json','weapon_inventory.json']){try{files.push(await (await dirHandle.getFileHandle(name)).getFile())}catch(e){if(Object.values(LocalXlsx.names).includes(name))throw Error('資料夾中缺少 '+name)}}await fromFiles(files)}catch(e){$('#error').hidden=false;$('#error').textContent=e.message}return}
+async function fromFiles(files) {
+  const refresh = $('#refresh');
+  refresh.disabled = true;
+  refresh.textContent = '讀取中…';
+  try {
+    const next = await LocalXlsx.loadFiles(files, data);
+    if (Array.from(files).some(file => file.name === LocalXlsx.planName)) {
+      page = 'buildPlan';
+      sheetIndex = 0;
+      filters = {};
+      sort = null;
+      offset = 0;
+    }
+    applyData(next);
+  } catch (error) {
+    $('#error').hidden = false;
+    $('#error').textContent = error.message;
+  } finally {
+    refresh.disabled = false;
+    refresh.textContent = '↻ 重新讀取';
+  }
+}
+
+async function chooseDir() {
+  try {
+    if (window.showDirectoryPicker) {
+      dirHandle = await window.showDirectoryPicker({mode:'read'});
+      await load();
+      return;
+    }
+  } catch (error) {
+    if (error.name === 'AbortError') return;
+    dirHandle = null;
+  }
+  $('#files').value = '';
+  $('#files').click();
+}
+
+async function load() {
+  if (!dirHandle) {
+    $('#select-workbooks').click();
+    return;
+  }
+  try {
+    let workbookDir = dirHandle;
+    try {
+      const outputs = await dirHandle.getDirectoryHandle('outputs');
+      workbookDir = await outputs.getDirectoryHandle('rng-20261204');
+    } catch (error) {
+      if (error.name !== 'NotFoundError' && error.name !== 'TypeMismatchError') throw error;
+    }
+    const needed = Object.values(LocalXlsx.names);
+    const files = [];
+    for (const name of [...needed, 'data.json', 'weapon_inventory.json']) {
+      try {
+        files.push(await (await workbookDir.getFileHandle(name)).getFile());
+      } catch (error) {
+        if (error.name !== 'NotFoundError') throw error;
+        if (needed.includes(name)) throw Error('資料夾中缺少 '+name);
+      }
+    }
+    for (const folder of new Set([dirHandle, workbookDir])) {
+      try {
+        files.push(await (await folder.getFileHandle(LocalXlsx.planName)).getFile());
+        break;
+      } catch (error) {
+        if (error.name !== 'NotFoundError') throw error;
+      }
+    }
+    await fromFiles(files);
+  } catch (error) {
+    $('#error').hidden = false;
+    $('#error').textContent = error.message;
+  }
 }
 
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!data)return;page=b.dataset.page;sheetIndex=page==='inventory'?1:0;filters={};sort=null;offset=0;renderPage()});$('#clear').addEventListener('click',()=>{filters={};offset=0;renderFilters();renderRows()});$('#refresh').addEventListener('click',load);$('#choose').addEventListener('click',chooseDir);$('#files').addEventListener('change',()=>fromFiles($('#files').files));$('#choose').hidden=false;showWorkspace(false);$('#choosePlan').hidden=false;$('#start-import').addEventListener('click',chooseDir);
