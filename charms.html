@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>護石鑑定紀錄｜Wilds Hub</title>
+<style>
+:root{color-scheme:dark;--bg:#101613;--card:#1a251e;--line:#415247;--ink:#edf4eb;--muted:#afc3b3;--accent:#e4c880;font-family:"Microsoft JhengHei",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);line-height:1.55}main{width:min(1050px,calc(100% - 32px));margin:32px auto 60px}a{color:var(--accent)}h1{font-size:clamp(1.9rem,5vw,2.8rem);margin:8px 0 6px}p{margin:5px 0 12px;color:var(--muted)}h2{font-size:1.25rem;margin:0 0 12px}.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:18px;margin-top:18px}.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.wide{grid-column:span 2}label{display:flex;flex-direction:column;gap:4px;font-size:.94rem;color:var(--muted)}input,select,button{font:inherit;border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--ink);background:#111b15;min-width:0}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button.primary{color:#17190f;background:var(--accent);border-color:var(--accent);font-weight:700}button:hover:not(:disabled){border-color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.bar{display:flex;gap:9px;align-items:end;flex-wrap:wrap;margin:12px 0 0}.bar label{flex:1 1 180px}.status{min-height:1.5em;color:var(--accent);margin:8px 0 0}.table-wrap{overflow:auto;margin-top:12px}table{border-collapse:collapse;width:100%;min-width:615px;font-size:.95rem}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}th{white-space:nowrap;color:var(--muted)}td:first-child{font-variant-numeric:tabular-nums}td:last-child{width:1%}.empty{color:var(--muted)}.pager{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:12px}.pager span{color:var(--muted)}[hidden]{display:none!important}@media(max-width:600px){.fields{grid-template-columns:1fr 1fr}.wide{grid-column:span 2}.panel{padding:12px}}
+</style>
+</head>
+<body><main>
+<a href="./index.html">← Wilds Hub 首頁</a>
+<h1>護石鑑定紀錄</h1>
+<p>依序記錄 1,000 次鑑定結果。紀錄保存在此瀏覽器，可下載備份。</p>
+<section class="panel" aria-labelledby="form-title">
+<h2 id="form-title">登錄鑑定結果</h2>
+<form id="entry">
+<div class="fields">
+<label>鑑定次數<input id="roll" name="roll" type="number" step="1" min="1" max="1000" required></label>
+<label>稀有度<select name="rarity"><option value="">未填</option><option>R5</option><option>R6</option><option>R7</option><option>R8</option></select></label>
+<label>裝飾品槽<input name="slots" maxlength="80" placeholder="例如：武器 1、防具 1／1"></label>
+<label class="wide">技能與等級<input name="skills" maxlength="180" placeholder="例如：攻擊 Lv3、連擊 Lv1"></label>
+<label>備註<input name="note" maxlength="160" placeholder="例如：來源或保留用途"></label>
+</div>
+<div class="bar"><button class="primary" type="submit">儲存這次結果</button><button id="next-entry" type="button">跳到下一個空白</button><button id="remove" type="button" hidden>刪除本筆</button></div>
+</form>
+<p class="status" id="status" role="status"></p>
+</section>
+<section class="panel" aria-labelledby="list-title">
+<h2 id="list-title">鑑定清單</h2>
+<div class="bar">
+<label>搜尋<input id="search" type="search" placeholder="次數、技能、插槽或備註"></label>
+<label>顯示<select id="filter"><option value="all">全部 1,000 次</option><option value="saved">已登錄</option><option value="empty">待登錄</option><option>R5</option><option>R6</option><option>R7</option><option>R8</option></select></label>
+<button id="export" type="button">下載備份</button><button id="import" type="button">匯入備份</button>
+<input id="backup" type="file" accept=".json,application/json" hidden>
+</div>
+<div class="table-wrap" tabindex="0" aria-label="可橫向捲動的護石紀錄"><table aria-label="護石鑑定紀錄">
+<thead><tr><th scope="col">次數</th><th scope="col">稀有度</th><th scope="col">技能</th><th scope="col">裝飾品槽</th><th scope="col">備註</th><th scope="col">操作</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<div class="pager"><button id="prev" type="button">上一頁</button><span id="progress" aria-live="polite"></span><button id="next" type="button">下一頁</button></div>
+</section></main>
+<script>
+'use strict';
+const limit = 1000;
+const pageSize = 50;
+const storageKey = 'wilds-hub-charm-log-v1';
+const byId = id => document.getElementById(id);
+const form = byId('entry');
+const rolls = Array.from({length: limit}, (_, index) => index + 1);
+const fields = ['rarity', 'skills', 'slots', 'note'];
+const lengths = {rarity: 2, skills: 180, slots: 80, note: 160};
+const rarities = ['', 'R5', 'R6', 'R7', 'R8'];
+let records = {};
+let page = 0;
+function status(message) { byId('status').textContent = message; }
+function sanitize(source) {
+  if (!source || typeof source !== 'object' || Array.isArray(source)) throw new Error('備份格式不符。');
+  const cleaned = {};
+  for (const [key, entry] of Object.entries(source)) {
+    const number = Number(key);
+    if (!Number.isInteger(number) || number < 1 || number > limit || String(number) !== key || !entry || typeof entry !== 'object') throw new Error('備份含無效的鑑定次數。');
+    const values = Object.fromEntries(fields.map(field => [field, String(entry[field] ?? '').trim().slice(0, lengths[field])]));
+    if (!rarities.includes(values.rarity)) throw new Error('備份含未支援的稀有度。');
+    if (Object.values(values).some(Boolean)) cleaned[number] = values;
+  }
+  return cleaned;
+}
+try { records = sanitize(JSON.parse(localStorage.getItem(storageKey) || '{}')); }
+catch { status('無法讀取瀏覽器內的紀錄。可匯入先前下載的備份。'); }
+function persist(updated) {
+  try { localStorage.setItem(storageKey, JSON.stringify(updated)); }
+  catch { status('瀏覽器無法儲存，請檢查網站儲存權限。'); return false; }
+  records = updated;
+  return true;
+}
+function showEntry(number, focus = false) {
+  form.elements.roll.value = number;
+  for (const field of fields) form.elements[field].value = records[number]?.[field] ?? '';
+  byId('remove').hidden = !records[number];
+  if (focus) form.elements.rarity.focus();
+}
+function nextEmpty() {
+  const next = rolls.find(number => !records[number]);
+  if (next) showEntry(next);
+  else status('1,000 筆都已登錄。可從清單編輯。');
+}
+function render() {
+  const query = byId('search').value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+  const filter = byId('filter').value;
+  const shown = rolls.filter(number => {
+    const entry = records[number];
+    const matches = filter === 'all' || (filter === 'saved' && entry) || (filter === 'empty' && !entry) || entry?.rarity === filter;
+    return matches && query.every(word => [number, ...fields.map(field => entry?.[field])].join(' ').toLocaleLowerCase().includes(word));
+  });
+  const totalPages = Math.max(1, Math.ceil(shown.length / pageSize));
+  page = Math.min(page, totalPages - 1);
+  const body = byId('rows');
+  body.replaceChildren();
+  if (!shown.length) {
+    const cell = body.insertRow().insertCell();
+    cell.colSpan = 6;
+    cell.textContent = '沒有符合條件的紀錄。';
+  }
+  for (const number of shown.slice(page * pageSize, (page + 1) * pageSize)) {
+    const row = body.insertRow();
+    const entry = records[number];
+    for (const text of [number, entry?.rarity, entry?.skills, entry?.slots, entry?.note]) {
+      const cell = row.insertCell();
+      cell.textContent = text || '—';
+      if (!text) cell.className = 'empty';
+    }
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = entry ? '編輯' : '登錄';
+    button.setAttribute('aria-label', button.textContent + '第 ' + number + ' 次');
+    button.addEventListener('click', () => showEntry(number, true));
+    row.insertCell().append(button);
+  }
+  byId('progress').textContent = '已登錄 ' + Object.keys(records).length + ' / 1,000 筆 · 符合 ' + shown.length + ' 筆 · 第 ' + (page + 1) + ' / ' + totalPages + ' 頁';
+  byId('prev').disabled = page === 0;
+  byId('next').disabled = page + 1 >= totalPages;
+}
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const number = Number(form.elements.roll.value);
+  const values = Object.fromEntries(fields.map(field => [field, form.elements[field].value.trim()]));
+  if (!Object.values(values).some(Boolean)) { status('至少填寫稀有度、技能、插槽或備註其中一項。'); return; }
+  if (persist({...records, [number]: values})) { byId('remove').hidden = false; render(); status('已儲存第 ' + number + ' 次。'); }
+});
+form.elements.roll.addEventListener('change', () => { if (form.elements.roll.checkValidity()) showEntry(Number(form.elements.roll.value)); });
+byId('remove').addEventListener('click', () => {
+  const number = Number(form.elements.roll.value);
+  if (!records[number] || !confirm('刪除第 ' + number + ' 次的鑑定紀錄？')) return;
+  const updated = {...records};
+  delete updated[number];
+  if (persist(updated)) { showEntry(number); render(); status('已刪除第 ' + number + ' 次。'); }
+});
+byId('next-entry').addEventListener('click', nextEmpty);
+byId('filter').addEventListener('change', () => { page = 0; render(); });
+byId('search').addEventListener('input', () => { page = 0; render(); });
+byId('prev').addEventListener('click', () => { page--; render(); });
+byId('next').addEventListener('click', () => { page++; render(); });
+byId('export').addEventListener('click', () => {
+  const url = URL.createObjectURL(new Blob([JSON.stringify({format: storageKey, records}, null, 2)], {type: 'application/json'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'wilds-charm-log.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+byId('import').addEventListener('click', () => byId('backup').click());
+byId('backup').addEventListener('change', async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    if (file.size > 2000000) throw new Error('備份檔超過 2 MB。');
+    const data = JSON.parse(await file.text());
+    if (data?.format !== storageKey) throw new Error('請選擇本頁匯出的 JSON 備份。');
+    const incoming = sanitize(data.records);
+    const conflicts = Object.keys(incoming).filter(key => records[key]).length;
+    if (conflicts && !confirm('有 ' + conflicts + ' 個次數已有紀錄。以備份內容覆蓋這些次數？')) return;
+    if (persist({...records, ...incoming})) { nextEmpty(); render(); status('已匯入 ' + Object.keys(incoming).length + ' 筆。'); }
+  } catch (error) { status('匯入失敗。' + error.message); }
+  finally { event.target.value = ''; }
+});
+nextEmpty();
+render();
+</script></body></html>
