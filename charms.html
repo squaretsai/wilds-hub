@@ -13,6 +13,34 @@
 <a href="./index.html">← Wilds Hub 首頁</a>
 <h1>護石鑑定紀錄</h1>
 <p>依序記錄 1,000 次鑑定結果。紀錄保存在此瀏覽器，可下載備份。</p>
+
+<section class="panel" aria-labelledby="query-title">
+<h2 id="query-title">護石清單查詢</h2>
+<p>第 2 角色的鑑定計數器尚未確認。要查詢後續位置，請先匯入有絕對次序的預測清單；裝備箱匯出檔可用於查詢已持有護石。</p>
+<div class="bar">
+<button id="query-import" type="button">匯入護石清單</button>
+<button id="query-template" type="button">下載預測清單格式</button>
+<input id="query-file" type="file" accept=".json,application/json" hidden>
+</div>
+<form id="query-form">
+<div class="fields" style="margin-top:12px">
+<label>目前鑑定計數器<input id="query-counter" type="number" min="0" max="9007199254730991" step="1" inputmode="numeric" placeholder="尚未確認"></label>
+<label>查詢後續次數<input id="query-count" type="number" min="1" max="10000" step="1" inputmode="numeric" value="1000" required></label>
+<label>稀有度<select id="query-rarity"><option value="">全部</option><option value="6">R6</option><option value="7">R7</option><option value="8">R8</option><option value="5">R5</option></select></label>
+<label>技能名稱<input id="query-skills" type="search" maxlength="100" placeholder="例如：連擊、弱點特效"></label>
+<label>最低技能等級<select id="query-level"><option value="1">Lv1</option><option value="2">Lv2</option><option value="3">Lv3</option><option value="4">Lv4</option><option value="5">Lv5</option></select></label>
+<label>插槽類別<select id="query-slot"><option value="">不限</option><option value="weaponSlots">至少一個武器槽</option><option value="armorSlots">至少一個防具槽</option></select></label>
+</div>
+<div class="bar"><button class="primary" type="submit">查詢護石</button></div>
+</form>
+<p class="status" id="query-status" role="status">尚未匯入清單。</p>
+<div id="query-result" hidden>
+<div class="table-wrap" tabindex="0" aria-label="可橫向捲動的查詢結果"><table aria-label="護石查詢結果"><thead><tr>
+<th scope="col" id="query-position">位置</th><th scope="col">稀有度</th><th scope="col">技能</th><th scope="col">武器槽</th><th scope="col">防具槽</th>
+</tr></thead><tbody id="query-rows"></tbody></table></div>
+<div class="pager"><button id="query-prev" type="button">上一頁</button><span id="query-page"></span><button id="query-next" type="button">下一頁</button></div>
+</div>
+</section>
 <section class="panel" aria-labelledby="form-title">
 <h2 id="form-title">登錄鑑定結果</h2>
 <form id="entry">
@@ -166,4 +194,123 @@ byId('backup').addEventListener('change', async event => {
 });
 nextEmpty();
 render();
+</script>
+<script>
+(() => {
+  'use strict';
+  const get = id => document.getElementById('query-' + id);
+  const predictionFormat = 'wilds-charm-predictions-v1';
+  const inventoryFormat = 'wilds-charm-inventory-v1';
+  const pageSize = 50;
+  let dataset = null;
+  let results = [];
+  let currentPage = 0;
+  let startingCounter = null;
+  function announce(text) { get('status').textContent = text; }
+  function validInteger(value, minimum, maximum) {
+    return Number.isSafeInteger(value) && value >= minimum && value <= maximum;
+  }
+  function validateFile(data) {
+    if (!data || ![predictionFormat, inventoryFormat].includes(data.format) || !Array.isArray(data.rows) || data.rows.length > 50000) {
+      throw new Error('檔案格式不符，請使用護石匯出檔或本頁的預測清單格式。');
+    }
+    const isForecast = data.format === predictionFormat;
+    if (data.currentCounter != null && !validInteger(data.currentCounter, 0, Number.MAX_SAFE_INTEGER - 10000)) {
+      throw new Error('清單中的目前計數器無效。');
+    }
+    const positions = new Set();
+    for (const row of data.rows) {
+      const index = row?.[isForecast ? 'counter' : 'index'];
+      if (!validInteger(index, 1, Number.MAX_SAFE_INTEGER) || positions.has(index) ||
+          !validInteger(row.rarity, 5, 8) || !Array.isArray(row.skills) || row.skills.length > 3 ||
+          !row.skills.every(skill => typeof skill?.name === 'string' && skill.name.trim() && validInteger(skill.level, 1, 5)) ||
+          !['armorSlots', 'weaponSlots'].every(key => Array.isArray(row[key]) && row[key].length <= 3 &&
+            row[key].every(slot => validInteger(slot, 1, 4)))) {
+        throw new Error('有重複位置或無效的稀有度、技能、插槽資料。');
+      }
+      positions.add(index);
+    }
+    return {...data, isForecast};
+  }
+  function drawRows() {
+    const pageCount = Math.max(1, Math.ceil(results.length / pageSize));
+    const body = get('rows');
+    body.replaceChildren();
+    for (const entry of results.slice(currentPage * pageSize, (currentPage + 1) * pageSize)) {
+      const row = body.insertRow();
+      const position = dataset.isForecast ? '第 ' + (entry.counter - startingCounter) + ' 次（#' + entry.counter + '）' : String(entry.index);
+      for (const value of [position, 'R' + entry.rarity,
+        entry.skills.map(skill => skill.name + ' Lv' + skill.level).join('、'),
+        entry.weaponSlots.join('／'), entry.armorSlots.join('／')]) row.insertCell().textContent = value || '—';
+    }
+    get('page').textContent = '符合 ' + results.length + ' 筆 · 第 ' + (currentPage + 1) + ' / ' + pageCount + ' 頁';
+    get('prev').disabled = currentPage === 0;
+    get('next').disabled = currentPage + 1 >= pageCount;
+    get('result').hidden = results.length === 0;
+  }
+  function search() {
+    if (!dataset) { announce('請先匯入護石清單。'); return; }
+    const base = get('counter');
+    const count = get('count');
+    if (dataset.isForecast && (!base.value || !base.checkValidity() || !count.checkValidity())) {
+      get('result').hidden = true;
+      announce('請填入有效的目前計數器與查詢次數。');
+      return;
+    }
+    startingCounter = dataset.isForecast ? base.valueAsNumber : null;
+    const query = get('skills').value.trim().toLocaleLowerCase().split(/[、,，\s]+/).filter(Boolean);
+    const level = Number(get('level').value);
+    const rarity = Number(get('rarity').value);
+    const slot = get('slot').value;
+    const limit = startingCounter === null ? null : startingCounter + count.valueAsNumber;
+    const positions = dataset.rows.filter(row => limit === null || (row.counter > startingCounter && row.counter <= limit));
+    results = positions.filter(row =>
+      (!rarity || row.rarity === rarity) && (!slot || row[slot].length) &&
+      (query.length ? query.every(name => row.skills.some(skill => skill.level >= level && skill.name.toLocaleLowerCase().includes(name))) :
+        level === 1 || row.skills.some(skill => skill.level >= level)));
+    results.sort((a,b) => dataset.isForecast ? a.counter - b.counter : a.index - b.index);
+    currentPage = 0;
+    get('position').textContent = dataset.isForecast ? '距目前計數器／絕對位置' : '裝備箱清單序號';
+    if (dataset.isForecast) {
+      announce('查詢 #' + (startingCounter + 1) + '–#' + limit + '。清單涵蓋 ' + positions.length + ' / ' + count.valueAsNumber +
+        ' 個位置，符合 ' + results.length + ' 筆。' + (positions.length < count.valueAsNumber ? '其餘位置沒有來源資料。' : ''));
+    } else {
+      announce('已持有護石 ' + dataset.rows.length + ' 把，符合 ' + results.length + ' 把。');
+    }
+    drawRows();
+  }
+  get('form').addEventListener('submit', event => { event.preventDefault(); search(); });
+  get('import').addEventListener('click', () => get('file').click());
+  get('file').addEventListener('change', async event => {
+    const file = event.target.files[0];
+    if (!file) return;
+    try {
+      if (file.size > 12000000) throw new Error('檔案不可超過 12 MB。');
+      dataset = validateFile(JSON.parse(await file.text()));
+      get('counter').disabled = !dataset.isForecast;
+      get('count').disabled = !dataset.isForecast;
+      if (dataset.isForecast && dataset.currentCounter != null) get('counter').value = dataset.currentCounter;
+      search();
+    } catch (error) { announce('匯入失敗。' + error.message); }
+    finally { event.target.value = ''; }
+  });
+  get('template').addEventListener('click', () => {
+    
+    const data = {
+      format: predictionFormat,
+      currentCounter: null,
+      rows: [],
+      exampleOnly: {counter: 123, rarity: 8, skills: [{name: '技能名稱', level: 3}], armorSlots: [1], weaponSlots: [1]},
+      help: '把來源清單放進 rows。counter 是該次鑑定之後的絕對計數，下一筆等於目前計數器加 1。exampleOnly 只示範格式。'
+    };
+    const handle = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'}));
+    const link = document.createElement('a');
+    link.href = handle;
+    link.download = 'wilds-charm-predictions-template.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(handle), 1000);
+  });
+  get('prev').addEventListener('click', () => { currentPage--; drawRows(); });
+  get('next').addEventListener('click', () => { currentPage++; drawRows(); });
+})();
 </script></body></html>
