@@ -2,6 +2,34 @@
   "updatedAt": "2026-12-23",
   "guides": [
     {
+      "id": "tidus69-wilds-bow",
+      "date": "2026-12-23",
+      "title": "Tidus69 弓攻略大全｜繁中閱讀器",
+      "summary": "從拓荒配裝到終盤魔物對策，收錄 Ascendance 新動作、進階連段、技能與互動試算。可隨時切換英文。",
+      "takeaway": "點「另開完整攻略」即可閱讀。原站內容需連網，未收錄的新段落會保留英文。",
+      "fullGuideUrl": "guides/bow/pages/15-tidus69-wilds-bow.html",
+      "tags": [
+        "弓",
+        "Tidus69",
+        "Ascendance",
+        "配裝",
+        "連段",
+        "技能",
+        "魔物對策"
+      ],
+      "sourceUrl": "https://mhwildsbow.com/#ascendance",
+      "sections": [
+        {
+          "heading": "閱讀方式",
+          "items": [
+            "預設開啟 Ascendance。從左側目錄選章節，手機請點選單。",
+            "按 Ctrl + K 搜尋章節，右下角可切換中英文或前往原站。",
+            "本頁為非官方繁中翻譯，測試版譯名與數值以正式版遊戲為準。"
+          ]
+        }
+      ]
+    },
+    {
       "id": "salad-bow-ta",
       "date": "2026-12-23",
       "title": "弓的高輸出連段｜TA 破綻時間試算",
