@@ -1,6 +1,34 @@
 {
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-23",
   "guides": [
+    {
+      "id": "salad-bow-ta",
+      "date": "2026-12-23",
+      "title": "弓的高輸出連段｜TA 破綻時間試算",
+      "summary": "拖動時間滑桿選連段，比較 12 組招式的動作值、耗時、耐力與耗瓶效率。附鎖刃龍吼叫及倒地追擊示例。",
+      "takeaway": "短破綻優先選能完整命中的連段。倒地時若無法貼近打足貫通瓶的命中數，就用射擊 → 剛射 → 剛連射循環。",
+      "fullGuideUrl": "guides/bow/pages/14-salad-bow-ta.html",
+      "tags": [
+        "弓",
+        "TA",
+        "DPS",
+        "連段",
+        "貫通瓶",
+        "龍之千矢"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=jP3Adckwe_w",
+      "sections": [
+        {
+          "heading": "滑步後的連段速查（含滑步時間）",
+          "items": [
+            "1.7 秒｜射擊 → 剛射，總動作值 163。",
+            "2.4 秒｜飛燕射擊 → 剛射，總動作值 203。",
+            "3.0 秒｜剛射 → 剛連射，總動作值 249。",
+            "3.1 秒｜射擊 → 剛射 → 剛連射，總動作值 309。"
+          ]
+        }
+      ]
+    },
     {
       "id": "salad-ascendance-bow-actions",
       "date": "2026-12-14",

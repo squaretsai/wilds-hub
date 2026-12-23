@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>弓的高輸出連段｜魔物獵人 荒野・TA 攻略</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101719;color:#f3efe4;font:16px/1.8 "Microsoft JhengHei",sans-serif;--gold:#f4c779;--mint:#8ee1ce;--line:#334345;font-variant-numeric:tabular-nums}main,header,nav,footer{width:min(1120px,91%);margin:auto}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}nav{padding:18px 0;font-size:14px;border-bottom:1px solid var(--line)}a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}nav b,small{color:var(--gold);letter-spacing:2px;font-weight:bold}nav a{margin-left:18px}header{position:relative;padding:62px 0;isolation:isolate}svg{position:absolute;right:0;top:0;height:100%;width:43%;z-index:-1}h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,5vw,64px);letter-spacing:.05em;line-height:1.4;margin:12px 0}p,footer{color:#bbcac8}header p{max-width:56%;font-size:18px;margin-bottom:20px}section{padding:32px 0;border-top:1px solid var(--line)}h2{font-size:26px}small{font: bold 13px monospace;letter-spacing:2px}.box,article{background:#192527;border:1px solid var(--line);padding:24px;border-radius:10px}.box{margin-top:18px;display:grid;grid-template-columns:1fr 1.3fr;gap:30px;background:linear-gradient(115deg,#1b3333,#182224)}button,select{cursor:pointer;border:1px solid #526567;border-radius:6px;background:#152022;color:inherit;padding:8px 12px;font:inherit;font-size:14px}button:hover,button[aria-pressed=true]{background:var(--gold);color:#141b1d;border-color:var(--gold)}input{width:100%;margin:20px 0;accent-color:var(--gold);cursor:pointer}output,strong{color:var(--gold)}output{font: bold 25px monospace}#pick{border-left:1px solid #435756;padding-left:28px}#pick b{font-size:22px;display:block;margin:6px 0}#pick span{color:var(--mint)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}article a{font:14px monospace}h3{margin:8px 0;font-size:20px}article p+p{margin-top:12px}.scroll{overflow:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font-size:15px}td,th{padding:12px 13px;border-bottom:1px solid var(--line)}th{color:#aec2c0;background:#203032;font-size:14px}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:#192527}td:nth-child(4){color:var(--mint);font-weight:bold}tr:hover td,tr.best td{background-color:#2b3c39}td i{display:inline-block;width:55px;height:5px;margin-right:10px;background:linear-gradient(to right,#83d6c3 var(--v),#344647 var(--v));vertical-align:middle}section>p,.box p,footer{font-size:14px}footer{padding:25px 0 50px;border-top:1px solid var(--line)}.keys{display:flex;gap:6px;flex-wrap:wrap}#data .row{margin-bottom:12px}
+@media(max-width:800px){.cards,.box{grid-template-columns:1fr}#pick{border:0;border-top:1px solid var(--line);padding:16px 0 0}.box{gap:16px}header{padding:40px 0}header p{max-width:100%;font-size:16px}svg{opacity:.23;width:75%}nav a{margin:0 14px 0 0}.box,article{padding:17px}td:first-child,th:first-child{white-space:normal;min-width:137px;max-width:155px}td,th{padding:9px;font-size:13px}td i{display:none}}
+</style>
+<nav><a href="../index.html"><b>← 弓攻略列表</b></a><div><a href="#choose">連段試算</a><a href="#hunt">實戰判斷</a><a href="#data">數據表</a></div></nav>
+<header>
+<svg viewBox="0 0 460 330" fill="none" stroke="#63847e" aria-hidden="true">
+<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" opacity=".18"/></pattern></defs>
+<path fill="url(#grid)" stroke="none" d="M0 0H460V330H0z"/>
+<g transform="translate(230 165) rotate(-25)">
+<circle r="142" stroke-dasharray="1 6" stroke-width="5"/><circle r="125"/><circle r="88" stroke-dasharray="4 8"/><path d="M0-158V158M-205 0H205M-20-20L20 20M-20 20L20-20"/>
+<path d="M-40-151L-132 0-40 151" stroke="#a7d7cd" stroke-width="1.5"/>
+<g id="limb" stroke="#efc475" stroke-width="2"><path fill="#483f2e" d="M32 0L26-31 9-51 6-76-44-156-24-103-27-80 1-34 12-25 15 0Z"/><path d="M22 0L17-30-7-60-24-103M6-76L-27-80-3-68-15-59 10-51 1-34"/><path fill="#8ee1ce" stroke="none" d="M-20-88L0-74-15-76Z"/></g>
+<use href="#limb" transform="scale(1 -1)"/><path stroke="#ffdf9d" stroke-width="3" d="M-161 0H177"/><path fill="#f4c779" stroke="none" d="M197 0L151-12 162 0 151 12ZM-125 0L-150-12H-172L-157 0-172 12H-150Z"/><path d="M-145 0H175" stroke="#fff0c8"/>
+</g></svg>
+<small>TIME ATTACK　 /　魔物獵人 荒野</small>
+<h1>弓的高輸出連段</h1>
+<p>魔物倒地時，比較每秒能打出多少動作值。遇到吼叫或短暫硬直，先看下一擊來之前，哪一套能穩穩打完。</p>
+<a href="https://www.youtube.com/watch?v=jP3Adckwe_w" target="_blank" rel="noopener">▶　さらだ 原片　08:57 ↗</a>
+</header>
+<main>
+<section id="choose"><small>01　/　COMBO</small><h2>這個破綻能打幾招？</h2>
+<div class="box"><div><div class="row"><label for="time">可用時間（含滑步）</label><output id="sec" for="time"></output></div>
+<input type="range" id="time" min="11" max="54" value="24" step="1">
+<div class="keys" id="keys"></div></div>
+<div id="pick" aria-live="polite"></div></div>
+<p style="margin-top:12px">以蓄力 3 起手，比較表內能完整打一次的滑步連段，按總動作值選出最高者。時間取自影片顯示值，請預留瞄準和迴避時間。長時間倒地另看循環效率。</p>
+</section>
+<section id="hunt"><small>02　/　TACTICS</small><h2>實戰怎麼選</h2>
+<div class="cards">
+<article><a href="https://youtu.be/jP3Adckwe_w?t=245">04:05 ↗　吼叫反擊</a><h3>鎖刃龍吼叫時，跳過射擊</h3><p>滑步後直接<strong>剛射 → 剛連射</strong>，總動作值從「射擊 → 剛射」的 163 提高到 249。多塞一發起手射擊，最後的剛連射就可能來不及命中。</p><p>獄焰鱆的吼叫較難套用這招。作者建議試試 2.4 秒的飛燕射擊 → 剛射，還需要實戰確認。</p></article>
+<article><a href="https://youtu.be/jP3Adckwe_w?t=129">02:09 ↗　倒地輸出</a><h3>貼得夠近，再補龍之千矢</h3><p>滑步 → 射擊 → 剛射 → 剛連射，每秒動作值為 <strong>100</strong>。接龍之千矢可升到 <strong>105</strong>，但貫通瓶要貼近才能打足命中數。距離不對就留在三招循環。</p><p>加上千矢後，表中續戰時間從 19 秒增至 33 秒，平均每秒耗瓶從 1.0 降到 0.7，長時間輸出能少幾次裝瓶。</p></article>
+<article><a href="https://youtu.be/jP3Adckwe_w?t=343">05:43 ↗　移動追擊</a><h3>滑步後，盡量再接剛射</h3><p>反覆滑步只射一箭，每秒動作值僅 57。有 1.7 秒空檔就接剛射，能提高到 <strong>98</strong>。若魔物即將反擊，先滑步換位，別硬接剛連射。</p><p>同樣能打完時，射擊 → 剛射 → 剛連射合計 309。整套換成單發龍之千矢只有 260，會少掉 49 點動作值。</p></article>
+</div></section>
+<section id="data"><small>03　/　DATA</small><div class="row"><h2>12 組連段比較</h2><select id="sort" aria-label="連段排序"><option value="3">每秒動作值由高到低</option><option value="1">耗時由短到長</option><option value="2">總動作值由高到低</option><option value="5">每秒屬性補正由高到低</option><option value="6">續戰時間由長到短</option><option value="7">每秒耗瓶由少到多</option></select></div>
+<p>貫通瓶計前 3 次命中，剛射強化 Lv.1、特殊射擊強化 Lv.0。續戰時間按體術 Lv.5、耐力急速回復 Lv.3 計算。滑步即 CS（蓄力步伐），未標數字的射擊類招式皆為蓄力 3。</p>
+<div class="scroll"><table><thead><tr><th>連段順序</th><th>秒數</th><th>總動作值</th><th>動作值／秒</th><th>屬性補正</th><th>補正／秒</th><th>續戰秒數</th><th>耗瓶／秒</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p>底色標出上方試算結果。動作值／秒用來比較物理輸出效率，實際傷害還會受肉質、配裝與命中數影響。各欄沿用原表的四捨五入結果，直接用表內秒數回算可能略有差異。「—」表示影片未列數值。</p>
+</section></main>
+<footer><a href="../../../weapons.html">← 武器專區</a>魔物獵人 荒野　／　弓 TA 筆記・繁中整理<a href="https://youtu.be/jP3Adckwe_w?t=138">核對さらだ原表　02:18 ↗</a></footer>
+<script>
+const data=[
+['射擊① → 射擊② → 剛射③ → 剛連射③',3.5,270,76,10.5,3,null,1.1],
+['射擊',1.1,59,57,3.4,3.2,11,1],
+['射擊 → 剛射',1.7,163,98,7.1,4.3,12,1.2],
+['射擊 → 剛射 → 剛連射',3.1,309,100,12.8,4.1,19,1],
+['剛射 → 剛連射',3,249,82,9.4,3.1,20,.7],
+['龍之千矢',3.3,260,80,4.2,1.3,63,.3],
+['射擊 → 龍之千矢',3.6,319,89,7.6,2,55,.6],
+['射擊 → 剛射 → 龍之千矢',4.1,423,104,11.3,2.8,34,.7],
+['射擊 → 剛射 → 剛連射 → 龍之千矢',5.4,568,105,17,3.1,33,.7],
+['飛燕射擊',1.5,99,66,3.7,2.5,21.4,.7],
+['飛燕射擊 → 剛射',2.4,203,84,7.4,3.1,21.6,.8],
+['飛燕射擊 → 剛射 → 剛連射',4.1,348,85,13.1,3.2,24.5,.7]
+];data.slice(1).forEach(r=>r[0]='滑步 → '+r[0]);
+const el=id=>document.getElementById(id),slider=el('time'),order=el('sort');
+for(const v of [17,24,30,31,41,54]){
+const b=document.createElement('button');b.textContent=(v/10).toFixed(1)+'s';b.value=v;b.onclick=()=>{slider.value=v;render()};el('keys').append(b)}
+function render(){
+const t=slider.value/10,k=+order.value;
+el('sec').textContent=t.toFixed(1)+' 秒';
+for(const b of el('keys').children)b.setAttribute('aria-pressed',b.value===slider.value);
+const best=data.slice(1).filter(r=>r[1]<=t).sort((a,b)=>b[2]-a[2])[0];
+el('pick').innerHTML='<span>單套總動作值最高　／　'+best[1].toFixed(1)+' 秒</span><b>'+best[0]+'</b><p>總動作值 <strong>'+best[2]+'</strong>　每秒動作值 '+best[3]+'　剩餘 '+(t-best[1]).toFixed(1)+' 秒</p>';
+el('rows').innerHTML=[...data].sort((a,b)=>a[k]==null?1:b[k]==null?-1:([1,7].includes(k)?1:-1)*(a[k]-b[k])).map(r=>'<tr class="'+(r===best?'best':'')+'">'+r.map((v,i)=>'<td>'+(i===3?'<i style="--v:'+v/105*100+'%"></i>':'')+([1,4,5,7].includes(i)?v.toFixed(1):v??'—')+'</td>').join('')+'</tr>').join('')
+}
+slider.oninput=order.onchange=render;render()
+</script></html>
